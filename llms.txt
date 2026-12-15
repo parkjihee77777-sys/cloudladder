@@ -18,3 +18,6 @@
 - [소개 페이지](https://cloudladder.co.kr/)
 - [게임 해 보기](https://parkjihee77777-sys.github.io/haru-rpg/)
 - [도입 문의·한국어학급 무상 신청](https://cloudladder.co.kr/#contact)
+
+## 교육 자료
+- [한국어가 서툰 전학생이 왔을 때, 담임이 첫 주에 할 일](https://cloudladder.co.kr/blog/2026-12-16-first-week-checklist.html): 안심시키기, 말 없이 통하기, 한국어 진단, 보호자 통역 연결까지 첫 주 체크리스트

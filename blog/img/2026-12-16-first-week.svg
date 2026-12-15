@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <rect x="0" y="0" width="960" height="560" fill="#FBF7EE"/>
+  <text x="48" y="70" font-size="34" font-weight="700" fill="#4A7A52">한국어가 서툰 전학생, 담임의 첫 주</text>
+  <text x="48" y="108" font-size="19" fill="#3D3A33">하루에 한 가지씩만 챙겨도 충분합니다.</text>
+  <g font-size="19" fill="#3D3A33">
+    <g transform="translate(48,150)">
+      <rect width="164" height="330" rx="18" fill="#FFFFFF" stroke="#3D3A33" stroke-width="2"/>
+      <rect width="164" height="56" rx="18" fill="#4A7A52"/><rect y="38" width="164" height="18" fill="#4A7A52"/>
+      <text x="82" y="37" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">1일째</text>
+      <text x="82" y="100" text-anchor="middle" font-weight="700">안심시키기</text>
+      <text x="82" y="150" text-anchor="middle">이름 바르게</text><text x="82" y="176" text-anchor="middle">부르기</text>
+      <text x="82" y="222" text-anchor="middle">화장실·급식실</text><text x="82" y="248" text-anchor="middle">직접 보여 주기</text>
+      <text x="82" y="294" text-anchor="middle">짝 정해 주기</text>
+    </g>
+    <g transform="translate(228,150)">
+      <rect width="164" height="330" rx="18" fill="#FFFFFF" stroke="#3D3A33" stroke-width="2"/>
+      <rect width="164" height="56" rx="18" fill="#4A7A52"/><rect y="38" width="164" height="18" fill="#4A7A52"/>
+      <text x="82" y="37" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">2일째</text>
+      <text x="82" y="100" text-anchor="middle" font-weight="700">말 없이 통하기</text>
+      <text x="82" y="150" text-anchor="middle">그림카드 10장</text>
+      <text x="82" y="196" text-anchor="middle">번역 앱</text><text x="82" y="222" text-anchor="middle">함께 써 보기</text>
+      <text x="82" y="268" text-anchor="middle">손짓 신호</text><text x="82" y="294" text-anchor="middle">정하기</text>
+    </g>
+    <g transform="translate(408,150)">
+      <rect width="164" height="330" rx="18" fill="#FFFFFF" stroke="#3D3A33" stroke-width="2"/>
+      <rect width="164" height="56" rx="18" fill="#4A7A52"/><rect y="38" width="164" height="18" fill="#4A7A52"/>
+      <text x="82" y="37" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">3일째</text>
+      <text x="82" y="100" text-anchor="middle" font-weight="700">수준 알아보기</text>
+      <text x="82" y="150" text-anchor="middle">교육부 한국어</text><text x="82" y="176" text-anchor="middle">초기 진단도구</text>
+      <text x="82" y="222" text-anchor="middle">듣기·말하기</text><text x="82" y="248" text-anchor="middle">읽기·쓰기</text>
+      <text x="82" y="294" text-anchor="middle">기록 남기기</text>
+    </g>
+    <g transform="translate(588,150)">
+      <rect width="164" height="330" rx="18" fill="#FFFFFF" stroke="#3D3A33" stroke-width="2"/>
+      <rect width="164" height="56" rx="18" fill="#4A7A52"/><rect y="38" width="164" height="18" fill="#4A7A52"/>
+      <text x="82" y="37" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">4일째</text>
+      <text x="82" y="100" text-anchor="middle" font-weight="700">보호자 연결</text>
+      <text x="82" y="150" text-anchor="middle">다누리콜센터</text><text x="82" y="176" text-anchor="middle">1577-1366</text>
+      <text x="82" y="222" text-anchor="middle">3자 통화로</text><text x="82" y="248" text-anchor="middle">통역 상담</text>
+    </g>
+    <g transform="translate(768,150)">
+      <rect width="144" height="330" rx="18" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+      <rect width="144" height="56" rx="18" fill="#F2C94C"/><rect y="38" width="144" height="18" fill="#F2C94C"/>
+      <text x="72" y="37" text-anchor="middle" font-size="22" font-weight="700" fill="#3D3A33">5일째</text>
+      <text x="72" y="100" text-anchor="middle" font-weight="700">함께 나누기</text>
+      <text x="72" y="150" text-anchor="middle">학교 다문화</text><text x="72" y="176" text-anchor="middle">담당 선생님과</text>
+      <text x="72" y="222" text-anchor="middle">다음 주</text><text x="72" y="248" text-anchor="middle">계획 세우기</text>
+    </g>
+  </g>
+  <text x="48" y="526" font-size="16" fill="#3D3A33" opacity=".8">자료: 교육부(2026) 한국어능력 초기 진단도구 보급 안내, 성평등가족부 다누리콜센터 안내 · 구름사다리</text>
+</svg>
