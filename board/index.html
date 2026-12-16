@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>선생님 자료실 · 한국어학급 활동지 무료 공유 | 구름사다리</title>
+<meta name="description" content="「전학생 반장되기」 한국어학급 활동지(1~16일차, 친구별 15권)를 무료로 내려받고, 고쳐 쓰고, 다시 나눌 수 있어요. 선생님이 만든 자료와 수업 이야기도 자유롭게 나눠요.">
+<link rel="canonical" href="https://cloudladder.co.kr/board/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="구름사다리">
+<meta property="og:title" content="선생님 자료실 | 구름사다리">
+<meta property="og:description" content="한국어학급 활동지를 무료로 내려받고, 고쳐 쓰고, 다시 나눠요. 선생님 자료와 수업 이야기도 함께.">
+<meta property="og:image" content="https://cloudladder.co.kr/og.jpg">
+<meta property="og:url" content="https://cloudladder.co.kr/board/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../blog/blog.css">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-48YM7VP5HL"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-48YM7VP5HL');
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a');
+  if (!a) return;
+  var h = a.getAttribute('href') || '';
+  if (h.indexOf('haru-rpg') > -1) gtag('event', 'play_game_click', { link_text: a.textContent.trim(), page_location: location.href });
+  else if (a.hasAttribute('download') || h.indexOf('drive.google.com') > -1) gtag('event', 'worksheet_download', { file_name: h });
+});
+</script>
+<style>
+main.board { max-width: 900px; }
+.board .hello { padding: 18px 0 4px; }
+.board .kicker { display: inline-block; margin: 0; padding: 4px 14px; border: 2px solid var(--green); border-radius: 999px; font-size: 14.5px; font-weight: 700; color: var(--green); background: #fff; }
+.board h1 { font-size: 36px; margin: 16px 0 8px; }
+.board .lead { margin: 0; font-size: 18.5px; }
+.jump { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 18px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; font-weight: 700; text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--mint); }
+.btn.primary { background: var(--green); color: #fff; border-color: var(--green); }
+.btn.primary:hover { background: #3d6845; }
+.btn.small { padding: 5px 12px; font-size: 14px; border-width: 1.5px; }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn[hidden] { display: none; }
+.free { margin: 14px 0 18px; padding: 14px 20px; background: var(--mint); border: 2px dashed var(--green); border-radius: 18px; font-size: 16px; }
+.free b { color: var(--green); }
+.free p { margin: 4px 0; }
+.tabs { display: flex; gap: 8px; margin: 18px 0 6px; flex-wrap: wrap; }
+.tabs button { padding: 7px 16px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font: inherit; font-size: 15.5px; font-weight: 700; cursor: pointer; color: var(--ink); }
+.tabs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.note { font-size: 15px; opacity: .85; margin: 6px 0 12px; }
+.sheet-box { background: #fff; border: 2px solid var(--ink); border-radius: 18px; padding: 16px 18px; margin: 12px 0; }
+.sheet-box h3 { margin: 0 0 4px; font-size: 18.5px; }
+.sheet-box p { margin: 0 0 12px; font-size: 15.5px; }
+.days { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.days a { display: block; text-align: center; padding: 8px 4px; border: 1.5px solid var(--ink); border-radius: 12px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 15px; background: var(--cream); }
+.days a:hover { background: var(--mint); }
+.days a.wide { grid-column: span 2; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+/* 게시판 */
+.cats { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 14px; }
+.cats button { padding: 5px 14px; border: 1.5px solid var(--ink); border-radius: 999px; background: #fff; font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; color: var(--ink); }
+.cats button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+details.write { padding: 0; overflow: hidden; }
+details.write summary { padding: 14px 18px; font-size: 17px; }
+details.write[open] summary { border-bottom: 2px solid var(--ink); background: var(--mint); }
+form.post { padding: 16px 18px 18px; display: grid; gap: 12px; }
+form.post label { display: grid; gap: 4px; font-size: 15px; font-weight: 700; }
+form.post input[type=text], form.post input[type=password], form.post select, form.post textarea { font: inherit; font-size: 16px; font-weight: 400; padding: 9px 12px; border: 1.5px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink); width: 100%; }
+form.post textarea { min-height: 150px; resize: vertical; }
+form.post .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+form.post .hint { font-weight: 400; font-size: 13.5px; opacity: .75; }
+form.post .rules { font-size: 14.5px; background: var(--cream); border-radius: 12px; padding: 10px 14px; margin: 0; }
+form.post .rules li { margin: 2px 0; }
+form.post .agree { display: flex; gap: 8px; align-items: flex-start; font-weight: 600; }
+form.post .agree input { margin-top: 6px; width: 18px; height: 18px; }
+.hp { position: absolute; left: -9999px; }
+#msg { font-weight: 700; color: var(--green); }
+ul.list { list-style: none; padding: 0; margin: 0; }
+ul.list > li { background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 14px 18px; margin: 12px 0; }
+.p-top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13.5px; }
+.p-cat { padding: 1px 10px; border-radius: 999px; background: var(--mint); color: var(--green); font-weight: 700; }
+.p-meta { opacity: .7; }
+.p-title { margin: 6px 0 4px; font-size: 18.5px; line-height: 1.45; }
+.p-body { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; margin: 0; }
+.p-body.clip { max-height: 7.2em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+.p-file { display: inline-block; margin-top: 8px; font-weight: 700; }
+.p-act { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; flex-wrap: wrap; }
+.p-act .btn.small { font-weight: 600; }
+.empty { text-align: center; padding: 26px; opacity: .75; }
+@media (max-width: 600px) {
+  .board h1 { font-size: 28px; }
+  .board .lead { font-size: 16.5px; }
+  form.post .two { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="site"><a class="logo" href="../">구름사다리</a><nav><a href="../blog/">교육 자료</a><a href="./">자료실</a><a href="../#contact">문의</a></nav></header>
+<main class="board">
+<section class="hello">
+<p class="kicker">선생님 자료실</p>
+<h1>활동지는 마음껏,<br>이야기는 자유롭게</h1>
+<p class="lead">구름사다리 활동지를 내려받아 우리 반에 맞게 고쳐 쓰세요. 직접 만든 자료와 수업 이야기도 함께 나눠요.</p>
+<div class="jump"><a class="btn primary" href="#sheets">활동지 내려받기</a><a class="btn" href="#talk">게시판 보기 · 글쓰기</a></div>
+</section>
+
+<h2 class="sec" id="sheets">구름사다리 활동지</h2>
+<div class="free">
+<p><b>무료로, 허락 없이 쓰셔도 돼요.</b> 수업에 쓰고, 우리 반에 맞게 고치고, 다른 선생님과 다시 나눠도 됩니다.</p>
+<p>나누실 때 "구름사다리(cloudladder.co.kr)"만 함께 적어 주세요. <span class="hint">· <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener license">CC BY 4.0</a></span></p>
+<p>고친 활동지를 아래 게시판에 올려 주시면 다른 선생님께 큰 도움이 돼요.</p>
+</div>
+
+<p class="note">「<a href="https://parkjihee77777-sys.github.io/haru-rpg/">전학생 반장되기</a>」 게임 하루를 마친 뒤 15~20분 동안 쓰는 한국어학급 활동지예요. A4로 뽑아 쓰세요. 쓰는 법과 답은 <b>선생님용 안내</b>에 있어요.</p>
+
+<div class="tabs" role="group" aria-label="활동지 버전">
+<button type="button" data-ver="pangpang" aria-pressed="true">팡팡이 버전</button>
+<button type="button" data-ver="basic" aria-pressed="false">기본 버전</button>
+</div>
+<p class="note" id="ver-note"></p>
+
+<div class="sheet-box">
+<h3>날마다 쓰는 활동지 <span class="hint" style="font-weight:400;font-size:14px">· 1~16일차</span></h3>
+<p>아이가 게임 속 그날을 마친 뒤 그날 장을 주세요. 1일차는 3쪽, 2일차부터는 하루 한 장이에요.</p>
+<div class="days" id="days"></div>
+<div class="row"><a class="btn small" id="guide" download>선생님용 안내 (답 포함)</a><a class="btn small primary" id="zip-days" download>1~16일차 한 번에 받기 (ZIP)</a></div>
+</div>
+
+<div class="sheet-box">
+<h3>친구별 활동지 <span class="hint" style="font-weight:400;font-size:14px">· 15권, 한 권에 16쪽</span></h3>
+<p>게임에서 만난 친구의 이야기를 따라가는 활동지예요. 그 친구와 몇 번째 만났는지에 맞는 쪽을 쓰세요. 두 버전이 같아요.</p>
+<div class="days" id="friends"></div>
+<div class="row"><a class="btn small primary" href="../worksheets/friends-all.zip" download="친구별활동지_15권_구름사다리.zip">15권 한 번에 받기 (ZIP, 20MB)</a></div>
+</div>
+
+<h2 class="sec" id="talk">선생님 게시판</h2>
+<p class="note" style="margin-top:-6px">직접 만든 활동지, 수업 후기, 궁금한 점을 자유롭게 올려 주세요. 올리면 바로 보여요.</p>
+
+<details class="sheet-box write" id="write">
+<summary>✏️ 글쓰기 · 자료 올리기</summary>
+<form class="post" id="post-form" autocomplete="off">
+<div class="two">
+<label>이름(별명) <input type="text" name="name" maxlength="20" required placeholder="예: 3학년 담임"></label>
+<label>대상 <span class="hint">선택</span><input type="text" name="who" maxlength="30" placeholder="예: 초2 한국어학급"></label>
+</div>
+<div class="two">
+<label>분류 <select name="cat"><option>활동지</option><option>수업 이야기</option><option>질문</option><option>자유</option></select></label>
+<label>비밀번호 <span class="hint">내 글을 지울 때 써요 · 4자 이상</span><input type="password" name="pw" minlength="4" maxlength="40" required></label>
+</div>
+<label>제목 <input type="text" name="title" maxlength="80" required></label>
+<label>내용 <textarea name="body" maxlength="5000" required placeholder="어떤 자료인지, 어떻게 써 보셨는지 적어 주세요."></textarea></label>
+<label>파일 <span class="hint">선택 · 10MB까지 · PDF, 한글(hwp·hwpx), 워드, 파워포인트, 엑셀, 그림(jpg·png)</span><input type="file" name="file" accept=".pdf,.hwp,.hwpx,.doc,.docx,.ppt,.pptx,.xlsx,.jpg,.jpeg,.png"></label>
+<input class="hp" type="text" name="website" tabindex="-1" aria-hidden="true">
+<ul class="rules">
+<li>내가 만들었거나, 나눠도 된다고 허락된 자료만 올려 주세요. 교과서·문제집을 스캔한 자료는 안 돼요.</li>
+<li>학생 이름·얼굴·학교 이름처럼 누구인지 알 수 있는 내용은 지우고 올려 주세요.</li>
+<li>올린 글과 자료는 누구나 보고 내려받을 수 있어요. 개인 연락처는 적지 마세요.</li>
+<li>신고가 들어온 글은 관리자가 확인해 지울 수 있어요.</li>
+</ul>
+<label class="agree"><input type="checkbox" name="agree" required> <span>위 내용을 확인했고, 글을 올리는 데 동의합니다. <a href="../privacy.html#board" target="_blank">개인정보처리방침</a></span></label>
+<div class="row" style="margin-top:0"><button class="btn primary" type="submit">올리기</button> <span id="msg" role="status"></span></div>
+</form>
+</details>
+
+<div class="cats" role="group" aria-label="분류">
+<button type="button" data-cat="" aria-pressed="true">전체</button>
+<button type="button" data-cat="활동지" aria-pressed="false">활동지</button>
+<button type="button" data-cat="수업 이야기" aria-pressed="false">수업 이야기</button>
+<button type="button" data-cat="질문" aria-pressed="false">질문</button>
+<button type="button" data-cat="자유" aria-pressed="false">자유</button>
+</div>
+<ul class="list" id="list"><li class="empty">글을 불러오는 중이에요…</li></ul>
+</main>
+<footer class="site">주식회사 구름사다리 · <a href="../">cloudladder.co.kr</a> · <a href="../privacy.html">개인정보처리방침</a></footer>
+
+<script>
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycby7-bQViyXV9BWR1DsEx5B-_1KJksG8G2GDcvnhuEhl44CWXxpfgvON41D5Jf1BoSnrVg/exec';
+
+  // ---------- 활동지 ----------
+  var FRIENDS = [['minho','민호'],['sua','수아'],['hangyeol','한결'],['siwoo','시우'],['haram','하람'],['jiho','지호'],['hyeeun','혜은'],['haeun','하은'],['haneul','하늘'],['junho','준호'],['yuna','유나'],['yena','예나'],['jihun','지훈'],['youngmin','영민'],['sea','세아']];
+  var NOTES = {
+    pangpang: '팡팡이 버전: 게임에서 아침·저녁에 엄마 대신 강아지 팡팡이가 나와요. 1일차 낱말이 「강아지」예요.',
+    basic: '기본 버전: 게임에서 아침·저녁에 엄마가 나와요. 1일차 낱말이 「엄마」예요.'
+  };
+  var LABEL = { pangpang: '팡팡이', basic: '기본' };
+  function a(href, text, dl, cls) { var x = document.createElement('a'); x.href = href; x.textContent = text; x.setAttribute('download', dl); if (cls) x.className = cls; return x; }
+  function showVer(v) {
+    var box = document.getElementById('days'); box.innerHTML = '';
+    for (var i = 1; i <= 16; i++) {
+      var n = (i < 10 ? '0' : '') + i;
+      box.appendChild(a('../worksheets/' + v + '/day' + n + '.pdf', i + '일차', '전학생반장되기_' + n + '일차_' + LABEL[v] + '.pdf'));
+    }
+    var g = document.getElementById('guide'); g.href = '../worksheets/' + v + '/guide.pdf'; g.setAttribute('download', '전학생반장되기_선생님용안내_' + LABEL[v] + '.pdf');
+    var z = document.getElementById('zip-days'); z.href = '../worksheets/' + v + '-days.zip'; z.setAttribute('download', '전학생반장되기_1-16일차_' + LABEL[v] + '.zip');
+    document.getElementById('ver-note').textContent = NOTES[v];
+    document.querySelectorAll('.tabs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.ver === v)); });
+  }
+  document.querySelectorAll('.tabs button').forEach(function (b) { b.addEventListener('click', function () { showVer(b.dataset.ver); }); });
+  showVer('pangpang');
+  var fr = document.getElementById('friends');
+  FRIENDS.forEach(function (f) { fr.appendChild(a('../worksheets/friends/' + f[0] + '.pdf', f[1], '전학생반장되기_친구별_' + f[1] + '.pdf')); });
+
+  // ---------- 게시판 ----------
+  var posts = [], cat = '';
+  var list = document.getElementById('list');
+  function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+  function fmt(t) { var d = new Date(t); return d.getFullYear() + '.' + (d.getMonth() + 1) + '.' + d.getDate(); }
+  function render() {
+    list.innerHTML = '';
+    var shown = posts.filter(function (p) { return !cat || p.cat === cat; });
+    if (!shown.length) { list.appendChild(el('li', 'empty', posts.length ? '이 분류에는 아직 글이 없어요.' : '아직 글이 없어요. 첫 글을 올려 주세요!')); return; }
+    shown.forEach(function (p) {
+      var li = el('li'); li.id = 'post-' + p.id;
+      var top = el('div', 'p-top');
+      top.appendChild(el('span', 'p-cat', p.cat));
+      top.appendChild(el('span', 'p-meta', p.name + (p.who ? ' · ' + p.who : '') + ' · ' + fmt(p.time)));
+      li.appendChild(top);
+      li.appendChild(el('h3', 'p-title', p.title));
+      var body = el('p', 'p-body', p.body); li.appendChild(body);
+      if (p.file) { var f = el('a', 'p-file', '📎 ' + p.file.name); f.href = p.file.url; f.target = '_blank'; f.rel = 'noopener'; li.appendChild(f); }
+      var act = el('div', 'p-act');
+      var more = el('button', 'btn small', '더 보기'); more.type = 'button'; more.hidden = true;
+      more.onclick = function () { body.classList.remove('clip'); more.hidden = true; };
+      var rep = el('button', 'btn small', '🚨 신고'); rep.type = 'button'; rep.onclick = function () { report(p, rep); };
+      var del = el('button', 'btn small', '내 글 지우기'); del.type = 'button'; del.onclick = function () { removeOwn(p); };
+      act.appendChild(more); act.appendChild(del); act.appendChild(rep); li.appendChild(act);
+      list.appendChild(li);
+      if (body.scrollHeight > 170) { body.classList.add('clip'); more.hidden = false; }
+    });
+  }
+  function load() {
+    return fetch(API + '?action=list&_=' + Date.now()).then(function (r) { return r.json(); })
+      .then(function (d) { posts = d.posts || []; render(); })
+      .catch(function () { list.innerHTML = ''; list.appendChild(el('li', 'empty', '글을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.')); });
+  }
+  function send(o) {
+    return fetch(API, { method: 'POST', body: JSON.stringify(o) }).then(function (r) { return r.json(); });
+  }
+  function report(p, btn) {
+    var reason = prompt('신고하는 까닭을 적어 주세요.\n(예: 저작권이 있는 자료, 학생 개인정보, 광고·도배, 부적절한 내용)');
+    if (reason === null) return;
+    btn.disabled = true;
+    send({ action: 'report', id: p.id, reason: reason }).then(function (d) {
+      alert(d.ok ? '신고했어요. 관리자가 확인할게요.' : (d.msg || '신고하지 못했어요.'));
+    }).catch(function () { btn.disabled = false; alert('신고하지 못했어요. 잠시 뒤 다시 해 주세요.'); });
+  }
+  function removeOwn(p) {
+    var pw = prompt('글을 올릴 때 정한 비밀번호를 적어 주세요.');
+    if (!pw) return;
+    send({ action: 'delete', id: p.id, pw: pw }).then(function (d) {
+      if (d.ok) { alert('지웠어요.'); load(); } else alert(d.msg || '지우지 못했어요.');
+    }).catch(function () { alert('지우지 못했어요. 잠시 뒤 다시 해 주세요.'); });
+  }
+  document.querySelectorAll('.cats button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      cat = b.dataset.cat;
+      document.querySelectorAll('.cats button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      render();
+    });
+  });
+
+  var form = document.getElementById('post-form'), msg = document.getElementById('msg');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = form.querySelector('button[type=submit]');
+    var fd = new FormData(form), file = form.file.files[0];
+    var o = { action: 'post', name: fd.get('name'), who: fd.get('who'), cat: fd.get('cat'), title: fd.get('title'), body: fd.get('body'), pw: fd.get('pw'), website: fd.get('website'), agree: form.agree.checked };
+    if (file && file.size > 10 * 1024 * 1024) { msg.textContent = '파일은 10MB까지 올릴 수 있어요.'; return; }
+    btn.disabled = true; msg.textContent = file ? '파일을 올리는 중이에요…' : '올리는 중이에요…';
+    var ready = file ? new Promise(function (ok, no) {
+      var r = new FileReader();
+      r.onload = function () { o.file = { name: file.name, type: file.type, data: String(r.result).split(',')[1] }; ok(); };
+      r.onerror = no; r.readAsDataURL(file);
+    }) : Promise.resolve();
+    ready.then(function () { return send(o); }).then(function (d) {
+      btn.disabled = false;
+      if (!d.ok) { msg.textContent = d.msg || '올리지 못했어요.'; return; }
+      if (window.gtag) gtag('event', 'board_post', { category: o.cat, has_file: !!file });
+      form.reset(); msg.textContent = '올렸어요. 고맙습니다!';
+      cat = ''; document.querySelectorAll('.cats button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.cat === '')); });
+      load().then(function () { var t = document.getElementById('post-' + d.id); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    }).catch(function () { btn.disabled = false; msg.textContent = '올리지 못했어요. 잠시 뒤 다시 해 주세요.'; });
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

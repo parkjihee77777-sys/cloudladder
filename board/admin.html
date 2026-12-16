@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>신고된 글 확인 | 구름사다리 자료실</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../blog/blog.css">
+<style>
+.box { background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 16px 20px; margin: 14px 0; }
+.body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.log { white-space: pre-wrap; color: #a33; font-size: 15px; }
+button { font: inherit; font-weight: 700; font-size: 17px; padding: 10px 20px; border-radius: 999px; border: 2px solid #a33; background: #a33; color: #fff; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+#msg { font-weight: 700; margin-left: 10px; }
+</style>
+</head>
+<body>
+<header class="site"><a class="logo" href="../">구름사다리</a><nav><a href="./">자료실</a></nav></header>
+<main>
+<h1 style="font-size:26px">신고된 글 확인</h1>
+<p>신고 메일의 링크로만 열 수 있는 관리자 화면이에요. 내용을 보고 지울지 정하세요.</p>
+<div id="out" class="box">불러오는 중이에요…</div>
+</main>
+<script>
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycby7-bQViyXV9BWR1DsEx5B-_1KJksG8G2GDcvnhuEhl44CWXxpfgvON41D5Jf1BoSnrVg/exec';
+  var q = new URLSearchParams(location.hash.slice(1));
+  var id = q.get('id'), t = q.get('t');
+  history.replaceState(null, '', location.pathname); // 주소창에서 열쇠를 지움
+  var out = document.getElementById('out');
+  function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+  function send(o) { return fetch(API, { method: 'POST', body: JSON.stringify(o) }).then(function (r) { return r.json(); }); }
+  if (!id || !t) { out.textContent = '링크가 올바르지 않아요. 신고 메일의 링크를 다시 열어 주세요.'; return; }
+  send({ action: 'admin_view', id: id, t: t }).then(function (d) {
+    out.innerHTML = '';
+    if (!d.ok) { out.textContent = d.msg || '불러오지 못했어요.'; return; }
+    var p = d.post;
+    if (p.status !== '공개') { out.textContent = '이미 지워진 글이에요 (' + p.status + ').'; return; }
+    out.appendChild(el('p', null, p.cat + ' · ' + p.name + (p.who ? ' · ' + p.who : '') + ' · ' + new Date(p.time).toLocaleString('ko-KR') + ' · 신고 ' + p.reports + '번'));
+    out.appendChild(el('h2', null, p.title));
+    out.appendChild(el('p', 'body', p.body));
+    if (p.file) { var a = el('a', null, '📎 ' + p.file.name + ' (드라이브에서 보기)'); a.href = p.file.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; out.appendChild(a); }
+    out.appendChild(el('h3', null, '신고 내용'));
+    out.appendChild(el('p', 'log', p.log));
+    var b = el('button', null, '이 글 지우기'); var m = el('span', null, ''); m.id = 'msg';
+    b.onclick = function () {
+      if (!confirm('이 글과 첨부 파일을 지울까요? 되돌릴 수 없어요.')) return;
+      b.disabled = true; m.textContent = '지우는 중…';
+      send({ action: 'admin_delete', id: id, t: t }).then(function (r) {
+        m.textContent = r.ok ? '지웠어요. 자료실에서 곧 사라져요(최대 1분).' : (r.msg || '지우지 못했어요.');
+        if (!r.ok) b.disabled = false;
+      }).catch(function () { b.disabled = false; m.textContent = '지우지 못했어요. 다시 해 주세요.'; });
+    };
+    var row = el('p'); row.appendChild(b); row.appendChild(m); out.appendChild(row);
+    out.appendChild(el('p', null, '지우지 않을 글이면 이 창을 그냥 닫으세요.'));
+  }).catch(function () { out.textContent = '불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'; });
+})();
+</script>
+</body>
+</html>
