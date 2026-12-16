@@ -17,7 +17,7 @@
 
 ## 링크
 - [소개 페이지](https://cloudladder.co.kr/)
-- [게임 해 보기](https://parkjihee77777-sys.github.io/haru-rpg/)
+- [게임 해 보기](https://play.cloudladder.co.kr/)
 - [도입 문의·한국어학급 무상 신청](https://cloudladder.co.kr/#contact)
 
 ## 교육 자료

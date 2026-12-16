@@ -27,7 +27,7 @@ document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('a');
   if (!a) return;
   var h = a.getAttribute('href') || '';
-  if (h.indexOf('haru-rpg') > -1) gtag('event', 'play_game_click', { link_text: a.textContent.trim(), page_location: location.href });
+  if (h.indexOf('play.cloudladder.co.kr') > -1 || h.indexOf('haru-rpg') > -1) gtag('event', 'play_game_click', { link_text: a.textContent.trim(), page_location: location.href });
   else if (a.hasAttribute('download')) gtag('event', 'worksheet_download', { file_name: h });
 });
 document.addEventListener('submit', function (e) {
