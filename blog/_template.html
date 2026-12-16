@@ -19,6 +19,24 @@
 <link rel="stylesheet" href="blog.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"{제목}","description":"{설명}","datePublished":"{YYYY-MM-DD}","dateModified":"{YYYY-MM-DD}","inLanguage":"ko","mainEntityOfPage":"https://cloudladder.co.kr/blog/{파일명}","image":"https://cloudladder.co.kr/og.jpg","author":{"@type":"Organization","@id":"https://cloudladder.co.kr/#org","name":"주식회사 구름사다리"},"publisher":{"@type":"Organization","@id":"https://cloudladder.co.kr/#org","name":"주식회사 구름사다리","logo":{"@type":"ImageObject","url":"https://cloudladder.co.kr/favicon.svg"}},"citation":[{"@type":"ScholarlyArticle","name":"{논문 제목}","author":"{저자}","datePublished":"{연도}","isPartOf":"{학술지}","url":"{DOI 또는 KCI/RISS 링크}"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"{질문}","acceptedAnswer":{"@type":"Answer","text":"{답}"}}]}</script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-48YM7VP5HL"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-48YM7VP5HL');
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a');
+  if (!a) return;
+  var h = a.getAttribute('href') || '';
+  if (h.indexOf('haru-rpg') > -1) gtag('event', 'play_game_click', { link_text: a.textContent.trim(), page_location: location.href });
+  else if (a.hasAttribute('download')) gtag('event', 'worksheet_download', { file_name: h });
+});
+document.addEventListener('submit', function (e) {
+  gtag('event', 'generate_lead', { form_location: location.pathname });
+}, true);
+</script>
 </head>
 <body>
 <header class="site"><a class="logo" href="../">구름사다리</a><nav><a href="./">교육 자료</a><a href="../#contact">문의</a></nav></header>

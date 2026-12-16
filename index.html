@@ -40,6 +40,24 @@ img { max-width: 100%; }
 #m-menu[hidden] { display: none !important; }
 [id] { scroll-margin-top: 12px; }
 </style>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-48YM7VP5HL"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-48YM7VP5HL');
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a');
+  if (!a) return;
+  var h = a.getAttribute('href') || '';
+  if (h.indexOf('haru-rpg') > -1) gtag('event', 'play_game_click', { link_text: a.textContent.trim(), page_location: location.href });
+  else if (a.hasAttribute('download')) gtag('event', 'worksheet_download', { file_name: h });
+});
+document.addEventListener('submit', function (e) {
+  gtag('event', 'generate_lead', { form_location: location.pathname });
+}, true);
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
