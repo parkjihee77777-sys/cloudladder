@@ -21,5 +21,6 @@
 - [도입 문의·한국어학급 무상 신청](https://cloudladder.co.kr/#contact)
 
 ## 교육 자료
+- [우리 학교 이주배경 학생은 얼마나 될까? 2026 최신 공식 통계로 보는 현황](https://cloudladder.co.kr/blog/2026-12-18-migrant-student-statistics.html): 2026년 이주배경학생 210,838명(4.3%), 학교급별·지역별 비율과 교실 준비 방법
 - [한국어를 전혀 못 하는 전학생, 첫날 어떻게 소통할까? 그림카드·번역 앱·몸짓 사용법](https://cloudladder.co.kr/blog/2026-12-17-first-day-communication.html): 몸짓·그림카드·번역 앱 순서로 첫날 소통하는 방법과 연구 근거
 - [한국어가 서툰 전학생이 왔을 때, 담임이 첫 주에 할 일](https://cloudladder.co.kr/blog/2026-12-16-first-week-checklist.html): 안심시키기, 말 없이 통하기, 한국어 진단, 보호자 통역 연결까지 첫 주 체크리스트

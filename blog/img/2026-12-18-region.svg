@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="Pretendard, 'Noto Sans CJK KR', sans-serif">
+  <rect x="2" y="2" width="956" height="456" rx="20" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#3D3A33">읍·면과 도서벽지 학교의 비율이 높습니다</text>
+  <text x="40" y="96" font-size="18" fill="#4A7A52">지역 규모별 초등학생 중 이주배경 비율 (2025년)</text>
+  <line x1="120" y1="370" x2="900" y2="370" stroke="#3D3A33" stroke-width="2"/>
+  <!-- scale: 1% = 20px, baseline 370 -->
+  <line x1="120" y1="270" x2="900" y2="270" stroke="#4A7A52" stroke-width="2" stroke-dasharray="8 6"/>
+  <line x1="560" y1="90" x2="610" y2="90" stroke="#4A7A52" stroke-width="2" stroke-dasharray="8 6"/><text x="620" y="96" font-size="18" fill="#4A7A52">점선: 초등 전체 평균 5.0%</text>
+  <g font-size="22" fill="#3D3A33" text-anchor="middle">
+    <rect x="160" y="288" width="120" height="82" rx="8" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="220" y="340" font-weight="700">4.1%</text>
+    <text x="220" y="402">대도시</text>
+
+    <rect x="350" y="280" width="120" height="90" rx="8" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="410" y="336" font-weight="700">4.5%</text>
+    <text x="410" y="402">중소도시</text>
+
+    <rect x="540" y="206" width="120" height="164" rx="8" fill="#4A7A52" stroke="#3D3A33" stroke-width="2"/>
+    <text x="600" y="194" font-weight="700">8.2%</text>
+    <text x="600" y="402">읍·면</text>
+
+    <rect x="730" y="142" width="120" height="228" rx="8" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+    <text x="790" y="130" font-weight="700">11.4%</text>
+    <text x="790" y="402">도서벽지</text>
+  </g>
+  <text x="40" y="440" font-size="16" fill="#3D3A33">자료: 한국교육개발원(2026), 2025년 교육기본통계 기준</text>
+</svg>

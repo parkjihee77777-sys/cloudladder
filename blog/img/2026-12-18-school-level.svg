@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="Pretendard, 'Noto Sans CJK KR', sans-serif">
+  <rect x="2" y="2" width="956" height="436" rx="20" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#3D3A33">초등학교 비율이 가장 높습니다</text>
+  <text x="40" y="96" font-size="18" fill="#4A7A52">학교급별 학생 가운데 이주배경학생 비율 (2025년)</text>
+  <g font-size="22" fill="#3D3A33">
+    <text x="40" y="172" font-weight="700">초등학교</text>
+    <rect x="180" y="140" width="600" height="48" rx="10" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+    <text x="796" y="174" font-weight="700" font-size="26">5.0%</text>
+    <text x="196" y="173" font-size="18">116,601명</text>
+
+    <text x="40" y="252" font-weight="700">중학교</text>
+    <rect x="180" y="220" width="444" height="48" rx="10" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="640" y="254" font-weight="700" font-size="26">3.7%</text>
+    <text x="196" y="253" font-size="18">51,172명</text>
+
+    <text x="40" y="332" font-weight="700">고등학교</text>
+    <rect x="180" y="300" width="312" height="48" rx="10" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="508" y="334" font-weight="700" font-size="26">2.6%</text>
+    <text x="196" y="333" font-size="18">33,622명</text>
+  </g>
+  <text x="40" y="404" font-size="16" fill="#3D3A33">자료: 한국교육개발원(2026), 2025년 교육기본통계 기준</text>
+</svg>
