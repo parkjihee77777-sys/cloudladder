@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="Pretendard, 'Noto Sans CJK KR', sans-serif">
+  <rect x="2" y="2" width="956" height="476" rx="20" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#3D3A33">첫날 그림카드 10장</text>
+  <text x="40" y="96" font-size="18" fill="#4A7A52">학생이 가장 먼저 말해야 하는 것부터 만듭니다</text>
+  <g font-size="24" font-weight="700" fill="#3D3A33" text-anchor="middle">
+    <g transform="translate(40,130)">
+      <rect width="160" height="130" rx="14" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+      <text x="80" y="58">화장실</text><text x="80" y="96" font-size="16" font-weight="400">가고 싶어요</text>
+    </g>
+    <g transform="translate(220,130)">
+      <rect width="160" height="130" rx="14" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+      <text x="80" y="58">물</text><text x="80" y="96" font-size="16" font-weight="400">마시고 싶어요</text>
+    </g>
+    <g transform="translate(400,130)">
+      <rect width="160" height="130" rx="14" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+      <text x="80" y="58">아파요</text><text x="80" y="96" font-size="16" font-weight="400">보건실</text>
+    </g>
+    <g transform="translate(580,130)">
+      <rect width="160" height="130" rx="14" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+      <text x="80" y="58">몰라요</text><text x="80" y="96" font-size="16" font-weight="400">다시 말해 주세요</text>
+    </g>
+    <g transform="translate(760,130)">
+      <rect width="160" height="130" rx="14" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+      <text x="80" y="58">도와주세요</text><text x="80" y="96" font-size="16" font-weight="400">손 들기</text>
+    </g>
+    <g transform="translate(40,290)">
+      <rect width="160" height="130" rx="14" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+      <text x="80" y="58">급식</text><text x="80" y="96" font-size="16" font-weight="400">밥 먹으러 가요</text>
+    </g>
+    <g transform="translate(220,290)">
+      <rect width="160" height="130" rx="14" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+      <text x="80" y="58">집에 가요</text><text x="80" y="96" font-size="16" font-weight="400">하교 시간</text>
+    </g>
+    <g transform="translate(400,290)">
+      <rect width="160" height="130" rx="14" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+      <text x="80" y="58">선생님</text><text x="80" y="96" font-size="16" font-weight="400">이야기하고 싶어요</text>
+    </g>
+    <g transform="translate(580,290)">
+      <rect width="160" height="130" rx="14" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+      <text x="80" y="58">네 / 아니요</text><text x="80" y="96" font-size="16" font-weight="400">고개 끄덕이기</text>
+    </g>
+    <g transform="translate(760,290)">
+      <rect width="160" height="130" rx="14" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+      <text x="80" y="58">괜찮아요</text><text x="80" y="96" font-size="16" font-weight="400">엄지 위로</text>
+    </g>
+  </g>
+  <text x="40" y="455" font-size="16" fill="#3D3A33">노란 카드(아파요, 도와주세요)는 책상 위에 늘 붙여 둡니다.</text>
+</svg>

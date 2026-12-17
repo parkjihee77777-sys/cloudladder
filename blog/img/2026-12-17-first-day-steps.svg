@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="Pretendard, 'Noto Sans CJK KR', sans-serif">
+  <rect x="2" y="2" width="956" height="396" rx="20" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#3D3A33">첫날 소통은 이 순서로</text>
+  <text x="40" y="96" font-size="18" fill="#4A7A52">앞 단계에서 통하면 다음 단계는 건너뜁니다</text>
+  <g font-size="22" fill="#3D3A33">
+    <rect x="40" y="140" width="190" height="170" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <circle cx="80" cy="180" r="22" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+    <text x="80" y="188" font-size="22" font-weight="700" text-anchor="middle">1</text>
+    <text x="60" y="240" font-weight="700">짧게 말하고</text>
+    <text x="60" y="272" font-weight="700">몸짓 함께</text>
+
+    <rect x="270" y="140" width="190" height="170" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <circle cx="310" cy="180" r="22" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+    <text x="310" y="188" font-size="22" font-weight="700" text-anchor="middle">2</text>
+    <text x="290" y="240" font-weight="700">그림카드</text>
+    <text x="290" y="272" font-weight="700">가리키기</text>
+
+    <rect x="500" y="140" width="190" height="170" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <circle cx="540" cy="180" r="22" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+    <text x="540" y="188" font-size="22" font-weight="700" text-anchor="middle">3</text>
+    <text x="520" y="240" font-weight="700">번역 앱에</text>
+    <text x="520" y="272" font-weight="700">짧은 문장</text>
+
+    <rect x="730" y="140" width="190" height="170" rx="16" fill="#4A7A52" stroke="#3D3A33" stroke-width="2"/>
+    <circle cx="770" cy="180" r="22" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+    <text x="770" y="188" font-size="22" font-weight="700" text-anchor="middle">4</text>
+    <text x="750" y="240" font-weight="700" fill="#FBF7EE">알아들었는지</text>
+    <text x="750" y="272" font-weight="700" fill="#FBF7EE">확인하기</text>
+  </g>
+  <g stroke="#3D3A33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M238 225 h24 m-8 -8 l8 8 l-8 8"/>
+    <path d="M468 225 h24 m-8 -8 l8 8 l-8 8"/>
+    <path d="M698 225 h24 m-8 -8 l8 8 l-8 8"/>
+  </g>
+  <text x="40" y="360" font-size="17" fill="#3D3A33">4단계: 학생이 카드나 손짓(엄지 위·아래)으로 답하게 합니다.</text>
+</svg>
