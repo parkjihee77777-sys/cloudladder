@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="Pretendard, 'Noto Sans CJK KR', sans-serif">
+  <rect x="2" y="2" width="956" height="436" rx="20" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#3D3A33">한국어학급은 교육청이 정합니다</text>
+  <text x="40" y="96" font-size="18" fill="#4A7A52">한국어학급 학교 선정 순서 (2023학년도 가이드라인의 예시)</text>
+  <g font-size="21" fill="#3D3A33" text-anchor="middle">
+    <rect x="40" y="140" width="196" height="150" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="138" y="182" font-weight="700" font-size="26">1</text>
+    <text x="138" y="222" font-weight="700">학생 현황</text>
+    <text x="138" y="252" font-weight="700">파악</text>
+    <rect x="270" y="140" width="196" height="150" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="368" y="182" font-weight="700" font-size="26">2</text>
+    <text x="368" y="222" font-weight="700">학교장과 협의해</text>
+    <text x="368" y="252" font-weight="700">우선 지정</text>
+    <rect x="500" y="140" width="196" height="150" rx="16" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+    <text x="598" y="182" font-weight="700" font-size="26">3</text>
+    <text x="598" y="222" font-weight="700">신청 학교</text>
+    <text x="598" y="252" font-weight="700">심사·선발</text>
+    <rect x="730" y="140" width="196" height="150" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="828" y="182" font-weight="700" font-size="26">4</text>
+    <text x="828" y="222" font-weight="700">학기마다 조사해</text>
+    <text x="828" y="252" font-weight="700">재지정·취소</text>
+  </g>
+  <g stroke="#3D3A33" stroke-width="3" fill="none">
+    <path d="M240 215 H264 M256 207 L264 215 L256 223"/>
+    <path d="M470 215 H494 M486 207 L494 215 L486 223"/>
+    <path d="M700 215 H724 M716 207 L724 215 L716 223"/>
+  </g>
+  <text x="40" y="340" font-size="20" fill="#3D3A33">한국어가 서툰 학생이 많이 다니는 학교(5명 이상 권장)를 먼저 지정합니다.</text>
+  <text x="40" y="404" font-size="16" fill="#3D3A33">자료: 17개 시·도교육청(2023), 2023학년도 한국어학급 운영 가이드라인(초·중등)</text>
+</svg>

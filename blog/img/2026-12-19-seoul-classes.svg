@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="Pretendard, 'Noto Sans CJK KR', sans-serif">
+  <rect x="2" y="2" width="956" height="396" rx="20" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#3D3A33">서울 한국어학급 33개 → 47개</text>
+  <text x="40" y="96" font-size="18" fill="#4A7A52">서울시교육청 한국어학급 수 (특별학급 + 한국어교실)</text>
+  <g font-size="22" fill="#3D3A33">
+    <text x="40" y="172" font-weight="700">2025년</text>
+    <rect x="160" y="140" width="324" height="48" rx="10" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <rect x="484" y="140" width="72" height="48" rx="10" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+    <text x="176" y="172" font-size="18">특별학급 27</text>
+    <text x="512" y="172" font-size="18">6</text>
+    <text x="572" y="174" font-weight="700" font-size="26">33개</text>
+    <text x="40" y="262" font-weight="700">2026년</text>
+    <rect x="160" y="230" width="348" height="48" rx="10" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <rect x="508" y="230" width="216" height="48" rx="10" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+    <text x="176" y="262" font-size="18">특별학급 29</text>
+    <text x="524" y="262" font-size="18">한국어교실 18</text>
+    <text x="740" y="264" font-weight="700" font-size="26">47개</text>
+  </g>
+  <text x="40" y="326" font-size="18" fill="#3D3A33">초록: 특별학급 · 노랑: 한국어교실 (2025년 한국어교실 6)</text>
+  <text x="40" y="368" font-size="16" fill="#3D3A33">자료: 서울특별시교육청(2026.4.7.) 서울교육소식</text>
+</svg>
