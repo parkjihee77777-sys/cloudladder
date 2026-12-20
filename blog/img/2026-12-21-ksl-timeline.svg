@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="Pretendard, 'Noto Sans CJK KR', sans-serif">
+  <rect x="2" y="2" width="956" height="416" rx="20" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#3D3A33">KSL은 2017년 고시를 따릅니다</text>
+  <text x="40" y="96" font-size="18" fill="#4A7A52">한국어 교육과정 고시 흐름</text>
+  <line x1="80" y1="190" x2="880" y2="190" stroke="#3D3A33" stroke-width="3"/>
+  <g font-size="19" fill="#3D3A33" text-anchor="middle">
+    <circle cx="140" cy="190" r="16" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+    <text x="140" y="150" font-weight="700" font-size="22">2017.9.</text>
+    <text x="140" y="238" font-weight="700">개정 고시</text>
+    <text x="140" y="266">교육부 고시</text>
+    <text x="140" y="292">제2017-131호</text>
+    <circle cx="380" cy="190" r="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="380" y="150" font-weight="700" font-size="22">2019.3.</text>
+    <text x="380" y="238" font-weight="700">학교 적용</text>
+    <text x="380" y="266">초·중·고</text>
+    <circle cx="620" cy="190" r="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="620" y="150" font-weight="700" font-size="22">2022.12.</text>
+    <text x="620" y="238" font-weight="700">2022 개정 고시</text>
+    <text x="620" y="266">한국어는</text>
+    <text x="620" y="292">2017년판 유지</text>
+    <circle cx="840" cy="190" r="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="840" y="150" font-weight="700" font-size="22">2024.8.</text>
+    <text x="840" y="238" font-weight="700">일부 개정</text>
+    <text x="840" y="266">한국어는</text>
+    <text x="840" y="292">[별책 41]</text>
+  </g>
+  <text x="40" y="384" font-size="16" fill="#3D3A33">자료: 교육부(2017; 2022), 국가교육위원회(2024). 2026년 12월 21일에 확인한 고시 기준.</text>
+</svg>
