@@ -47,9 +47,6 @@ main.board { max-width: 900px; }
 .free { margin: 14px 0 18px; padding: 14px 20px; background: var(--mint); border: 2px dashed var(--green); border-radius: 18px; font-size: 16px; }
 .free b { color: var(--green); }
 .free p { margin: 4px 0; }
-.tabs { display: flex; gap: 8px; margin: 18px 0 6px; flex-wrap: wrap; }
-.tabs button { padding: 7px 16px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font: inherit; font-size: 15.5px; font-weight: 700; cursor: pointer; color: var(--ink); }
-.tabs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .note { font-size: 15px; opacity: .85; margin: 6px 0 12px; }
 .sheet-box { background: #fff; border: 2px solid var(--ink); border-radius: 18px; padding: 16px 18px; margin: 12px 0; }
 .sheet-box h3 { margin: 0 0 4px; font-size: 18.5px; }
@@ -116,11 +113,6 @@ ul.list > li { background: #fff; border: 2px solid var(--ink); border-radius: 16
 
 <p class="note">「<a href="https://play.cloudladder.co.kr/">전학생 반장되기</a>」 게임 하루를 마친 뒤 15~20분 동안 쓰는 한국어학급 활동지예요. A4로 뽑아 쓰세요. 쓰는 법과 답은 <b>선생님용 안내</b>에 있어요.</p>
 
-<div class="tabs" role="group" aria-label="활동지 버전">
-<button type="button" data-ver="pangpang" aria-pressed="true">팡팡이 버전</button>
-<button type="button" data-ver="basic" aria-pressed="false">기본 버전</button>
-</div>
-<p class="note" id="ver-note"></p>
 
 <div class="sheet-box">
 <h3>날마다 쓰는 활동지 <span class="hint" style="font-weight:400;font-size:14px">· 1~16일차</span></h3>
@@ -182,24 +174,16 @@ ul.list > li { background: #fff; border: 2px solid var(--ink); border-radius: 16
 
   // ---------- 활동지 ----------
   var FRIENDS = [['minho','민호'],['sua','수아'],['hangyeol','한결'],['siwoo','시우'],['haram','하람'],['jiho','지호'],['hyeeun','혜은'],['haeun','하은'],['haneul','하늘'],['junho','준호'],['yuna','유나'],['yena','예나'],['jihun','지훈'],['youngmin','영민'],['sea','세아']];
-  var NOTES = {
-    pangpang: '팡팡이 버전: 게임에서 아침·저녁에 엄마 대신 강아지 팡팡이가 나와요. 1일차 낱말이 「강아지」예요.',
-    basic: '기본 버전: 게임에서 아침·저녁에 엄마가 나와요. 1일차 낱말이 「엄마」예요.'
-  };
-  var LABEL = { pangpang: '팡팡이', basic: '기본' };
   function a(href, text, dl, cls) { var x = document.createElement('a'); x.href = href; x.textContent = text; x.setAttribute('download', dl); if (cls) x.className = cls; return x; }
   function showVer(v) {
     var box = document.getElementById('days'); box.innerHTML = '';
     for (var i = 1; i <= 16; i++) {
       var n = (i < 10 ? '0' : '') + i;
-      box.appendChild(a('../worksheets/' + v + '/day' + n + '.pdf', i + '일차', '전학생반장되기_' + n + '일차_' + LABEL[v] + '.pdf'));
+      box.appendChild(a('../worksheets/' + v + '/day' + n + '.pdf', i + '일차', '전학생반장되기_' + n + '일차.pdf'));
     }
-    var g = document.getElementById('guide'); g.href = '../worksheets/' + v + '/guide.pdf'; g.setAttribute('download', '전학생반장되기_선생님용안내_' + LABEL[v] + '.pdf');
-    var z = document.getElementById('zip-days'); z.href = '../worksheets/' + v + '-days.zip'; z.setAttribute('download', '전학생반장되기_1-16일차_' + LABEL[v] + '.zip');
-    document.getElementById('ver-note').textContent = NOTES[v];
-    document.querySelectorAll('.tabs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.ver === v)); });
+    var g = document.getElementById('guide'); g.href = '../worksheets/' + v + '/guide.pdf'; g.setAttribute('download', '전학생반장되기_선생님용안내.pdf');
+    var z = document.getElementById('zip-days'); z.href = '../worksheets/' + v + '-days.zip'; z.setAttribute('download', '전학생반장되기_1-16일차.zip');
   }
-  document.querySelectorAll('.tabs button').forEach(function (b) { b.addEventListener('click', function () { showVer(b.dataset.ver); }); });
   showVer('pangpang');
   var fr = document.getElementById('friends');
   FRIENDS.forEach(function (f) { fr.appendChild(a('../worksheets/friends/' + f[0] + '.pdf', f[1], '전학생반장되기_친구별_' + f[1] + '.pdf')); });
