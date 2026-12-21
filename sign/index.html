@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>계약서 서명 | 구름사다리</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="sign.css">
+<script src="config.js"></script>
+<script src="vendor/pdf-lib.min.js"></script>
+</head>
+<body>
+<header class="site"><a class="logo" href="https://cloudladder.co.kr/">구름사다리</a><span>전자계약</span></header>
+<main>
+  <div id="loading" class="card"><span class="spin"></span> 계약서를 불러오고 있어요…</div>
+  <div id="error" class="msg err" hidden></div>
+
+  <section id="view" hidden>
+    <h1 id="title"></h1>
+    <div class="card">
+      <dl class="kv">
+        <dt>보내는 쪽</dt><dd id="from"></dd>
+        <dt>받는 쪽</dt><dd id="to"></dd>
+        <dt>문서 번호</dt><dd id="docid"></dd>
+      </dl>
+    </div>
+
+    <div id="done" class="card" hidden>
+      <h2>계약이 체결되었어요</h2>
+      <p id="doneText">양쪽 서명이 모두 끝났어요. 완료본 PDF는 이메일로도 보내드렸어요.</p>
+      <p class="muted" id="doneHash"></p>
+      <button class="btn primary" id="dl">완료본 PDF 내려받기</button>
+    </div>
+
+    <div id="finishing" class="card" hidden><span class="spin"></span> 서명을 넣은 완료본을 만들고 있어요. 창을 닫지 말고 잠시만 기다려 주세요…</div>
+
+    <div id="signArea" hidden>
+      <h2 style="margin-top:28px">1. 계약서 읽기</h2>
+      <p class="muted">노란 칸에 아래에서 입력한 내용과 서명이 들어가요.</p>
+      <div class="pdf-wrap" id="pdf"></div>
+
+      <div class="card">
+        <h2>2. 서명하는 분 정보</h2>
+        <label class="f" for="name">이름</label>
+        <input type="text" id="name" autocomplete="name" maxlength="40">
+        <label class="f" for="position">소속·직위 <span class="muted">(선택)</span></label>
+        <input type="text" id="position" maxlength="40" placeholder="예: ○○초등학교 교사">
+        <div id="extra"></div>
+      </div>
+
+      <div class="card">
+        <h2>3. 본인 확인</h2>
+        <p>등록된 이메일 <b id="mail"></b>로 인증코드를 보내드려요.</p>
+        <div class="row">
+          <button class="btn" id="sendCode">인증코드 받기</button>
+          <span class="muted" id="codeMsg"></span>
+        </div>
+        <label class="f" for="code">인증코드 6자리</label>
+        <input type="text" id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" style="max-width:200px;letter-spacing:4px">
+      </div>
+
+      <div class="card">
+        <h2>4. 서명</h2>
+        <p class="muted">아래 칸에 손가락이나 마우스로 서명해 주세요. 도장 이미지가 있으면 올려도 돼요.</p>
+        <canvas class="sigpad" id="pad"></canvas>
+        <div class="row" style="margin-top:10px">
+          <button class="btn small" id="clear">지우기</button>
+          <label class="btn small">도장 이미지 올리기<input type="file" id="stamp" accept="image/*" hidden></label>
+        </div>
+        <label class="check"><input type="checkbox" id="agree1"> <span>계약서 내용을 모두 읽고 확인했습니다.</span></label>
+        <label class="check"><input type="checkbox" id="agree2"> <span>이 계약을 전자서명으로 체결하는 데 동의하며, 전자서명이 손으로 한 서명·날인과 같은 효력을 갖는다는 데 동의합니다.</span></label>
+        <div id="signErr" class="msg err" hidden></div>
+        <button class="btn primary" id="submit" style="margin-top:10px;font-size:18px;padding:12px 28px">서명하고 계약 체결하기</button>
+        <p class="muted" style="margin-top:12px">서명하면 이름, 입력한 정보, 서명 이미지, 서명 시각, 접속 기기 정보가 계약 기록으로 보관되고 완료본 PDF가 양쪽 이메일로 발송돼요.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site">주식회사 구름사다리 · <a href="../privacy.html">개인정보처리방침</a></footer>
+
+<script type="module">
+import { api, b64ToBytes, bytesToB64, renderPdf, overlayField, SignaturePad, fileToDataUrl, buildFinalPdf, downloadBytes, fileSafe, kst } from './sign.js';
+
+const $ = id => document.getElementById(id);
+const q = new URLSearchParams(location.search);
+const id = q.get('id'), t = q.get('t');
+let C = null, original = null, finalBytes = null, pad = null;
+
+function fail(m) { $('loading').hidden = true; $('error').textContent = m; $('error').hidden = false; }
+
+async function start() {
+  if (!id || !t) return fail('링크가 올바르지 않아요. 받은 메일의 버튼을 다시 눌러 주세요.');
+  try {
+    C = (await api({ action: 'get', id, t })).contract;
+  } catch (e) { return fail(e.message); }
+  $('loading').hidden = true; $('view').hidden = false;
+  $('title').textContent = C.title;
+  $('from').textContent = `${C.companyName} · ${C.companySigner}`;
+  $('to').textContent = [C.partyOrg, C.partyName].filter(Boolean).join(' · ') || C.maskedEmail;
+  $('docid').textContent = C.id;
+  if (C.pdf) original = b64ToBytes(C.pdf);
+  if (C.status === 'done') return showDone();
+  if (C.status === 'signed') return finish();
+  setupSign();
+}
+
+async function setupSign() {
+  $('signArea').hidden = false;
+  $('mail').textContent = C.maskedEmail;
+  $('name').value = C.partyName || '';
+  const extra = $('extra');
+  (C.fields || []).filter(f => f.type === 'partyText').forEach(f => {
+    const l = document.createElement('label'); l.className = 'f'; l.htmlFor = 'v_' + f.id;
+    l.innerHTML = '';
+    l.append(f.label);
+    if (!f.required) { const s = document.createElement('span'); s.className = 'muted'; s.textContent = ' (선택)'; l.append(s); }
+    const i = document.createElement('input'); i.type = 'text'; i.id = 'v_' + f.id; i.maxLength = 200; i.dataset.fid = f.id;
+    if (f.prefill === 'email') i.value = C.partyEmail || '';
+    extra.append(l, i);
+  });
+  pad = new SignaturePad($('pad'));
+  $('clear').onclick = () => pad.clear();
+  $('stamp').onchange = async e => { const f = e.target.files[0]; if (f) await pad.loadImage(await fileToDataUrl(f)); };
+  $('sendCode').onclick = sendCode;
+  $('submit').onclick = submit;
+  const boxes = await renderPdf($('pdf'), original);
+  (C.fields || []).forEach(f => {
+    if (!boxes[f.page]) return;
+    const mine = f.type === 'partySig' || f.type === 'partyText';
+    overlayField(boxes[f.page], f, mine ? 'party' : '');
+  });
+}
+
+async function sendCode() {
+  const b = $('sendCode'); b.disabled = true;
+  $('codeMsg').textContent = '보내는 중…';
+  try {
+    await api({ action: 'sendCode', id, t });
+    $('codeMsg').textContent = '메일을 보냈어요. 스팸함도 확인해 주세요. (10분 안에 입력)';
+    $('code').focus();
+    setTimeout(() => { b.disabled = false; b.textContent = '인증코드 다시 받기'; }, 60000);
+  } catch (e) { $('codeMsg').textContent = e.message; b.disabled = false; }
+}
+
+async function submit() {
+  const err = m => { $('signErr').textContent = m; $('signErr').hidden = false; };
+  $('signErr').hidden = true;
+  const name = $('name').value.trim();
+  if (!name) return err('이름을 적어 주세요.');
+  const values = {};
+  for (const i of $('extra').querySelectorAll('input')) {
+    const f = C.fields.find(x => x.id === i.dataset.fid);
+    values[f.id] = i.value.trim();
+    if (f.required && !values[f.id]) { i.focus(); return err(`'${f.label}' 칸을 채워 주세요.`); }
+  }
+  const code = $('code').value.trim();
+  if (!/^\d{6}$/.test(code)) return err('이메일로 받은 인증코드 6자리를 넣어 주세요.');
+  const signature = pad.toPng();
+  if (!signature) return err('서명 칸에 서명해 주세요.');
+  if (!$('agree1').checked || !$('agree2').checked) return err('두 가지 확인에 모두 체크해 주세요.');
+  const b = $('submit'); b.disabled = true; b.innerHTML = '<span class="spin"></span> 서명하는 중…';
+  try {
+    const r = await api({ action: 'sign', id, t, code, name, position: $('position').value.trim(), values, signature, agree: true, ua: navigator.userAgent });
+    C = Object.assign({}, C, r.contract);
+    $('signArea').hidden = true;
+    await finish();
+  } catch (e) { err(e.message); b.disabled = false; b.textContent = '서명하고 계약 체결하기'; }
+}
+
+async function finish() {
+  $('finishing').hidden = false;
+  try {
+    finalBytes = await buildFinalPdf(original, C);
+    const r = await api({ action: 'finalize', id, t, pdf: bytesToB64(finalBytes) });
+    C.finalHash = r.finalHash;
+    $('finishing').hidden = true;
+    showDone();
+  } catch (e) {
+    $('finishing').hidden = true;
+    $('error').textContent = '서명은 저장됐지만 완료본을 만들다 문제가 생겼어요. 이 페이지를 새로고침하면 다시 시도해요. (' + e.message + ')';
+    $('error').hidden = false;
+  }
+}
+
+function showDone() {
+  $('done').hidden = false;
+  if (C.signedAt) $('doneText').textContent = `${kst(C.signedAt)}에 서명이 끝났어요. 완료본 PDF는 이메일로도 보내드렸어요.`;
+  if (C.finalHash) $('doneHash').textContent = '완료본 SHA-256: ' + C.finalHash;
+  $('dl').onclick = async () => {
+    const name = fileSafe(C.title) + '_서명완료.pdf';
+    if (finalBytes) return downloadBytes(finalBytes, name);
+    const b = $('dl'); b.disabled = true;
+    try { const r = await api({ action: 'download', id, t }); downloadBytes(b64ToBytes(r.pdf), name); }
+    catch (e) { $('error').textContent = e.message; $('error').hidden = false; }
+    b.disabled = false;
+  };
+}
+
+start();
+</script>
+</body>
+</html>

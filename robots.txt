@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /blog/_template.html
+Disallow: /sign/
 
 User-agent: GPTBot
 Allow: /

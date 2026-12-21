@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>전자계약 관리 | 구름사다리</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="sign.css">
+<style>
+.tabs { display: flex; gap: 8px; margin: 14px 0 4px; }
+.tabs .btn.on { background: var(--ink); color: #fff; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.tools .btn.on { background: var(--yellow); }
+.pdf-wrap.edit .page-box { cursor: crosshair; }
+.fbox { cursor: move; user-select: none; }
+.fbox .rs { position: absolute; right: -2px; bottom: -2px; width: 12px; height: 12px; background: var(--ink); cursor: nwse-resize; border-radius: 2px; }
+.fbox.co { border-color: #2d5f8a; background: rgba(45,95,138,.15); color: #1f4466; }
+.fitem { display: grid; grid-template-columns: 120px 1fr auto; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px dashed rgba(61,58,51,.25); }
+.fitem.sel { background: #fff6d8; }
+.fitem .t { font-size: 13px; font-weight: 700; }
+.fitem .in { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.fitem input[type=text] { padding: 6px 8px; font-size: 14px; border-width: 1.5px; flex: 1 1 140px; }
+.fitem label { font-size: 13px; display: flex; gap: 4px; align-items: center; white-space: nowrap; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+@media (max-width: 700px) { .grid2 { grid-template-columns: 1fr; } .fitem { grid-template-columns: 1fr; } }
+</style>
+<script src="config.js"></script>
+<script src="vendor/pdf-lib.min.js"></script>
+</head>
+<body>
+<header class="site"><a class="logo" href="https://cloudladder.co.kr/">구름사다리</a><span>전자계약 관리</span></header>
+<main>
+  <section id="login" class="card" hidden>
+    <h2>관리 비밀번호</h2>
+    <div class="row"><input type="password" id="key" style="max-width:320px" autocomplete="current-password"><button class="btn primary" id="loginBtn">들어가기</button></div>
+    <div id="loginErr" class="msg err" hidden></div>
+  </section>
+
+  <section id="app" hidden>
+    <div class="tabs">
+      <button class="btn on" data-tab="list">계약 목록</button>
+      <button class="btn" data-tab="new">새 계약 보내기</button>
+      <span style="flex:1"></span>
+      <button class="btn small" id="logout">나가기</button>
+    </div>
+
+    <!-- 목록 -->
+    <div id="tab-list">
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><h2 style="margin:0">계약 목록</h2><button class="btn small" id="reload">새로고침</button></div>
+        <p class="muted">모든 원본·완료본 PDF와 서명 기록은 구글 드라이브 '구름사다리 전자계약' 폴더에 계속 보관돼요.</p>
+        <div id="listMsg"></div>
+        <div style="overflow-x:auto"><table class="list"><thead><tr><th>상태</th><th>계약서</th><th>상대방</th><th>보낸 날</th><th>서명</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- 새 계약 -->
+    <div id="tab-new" hidden>
+      <div class="card">
+        <h2>1. 계약 정보</h2>
+        <label class="f" for="title">계약서 이름</label>
+        <input type="text" id="title" maxlength="120" placeholder="예: 자문 용역 계약서 (구보람)">
+        <div class="grid2">
+          <div><label class="f" for="partyName">상대방 이름</label><input type="text" id="partyName" maxlength="40"></div>
+          <div><label class="f" for="partyOrg">상대방 소속 <span class="muted">(선택)</span></label><input type="text" id="partyOrg" maxlength="80"></div>
+          <div><label class="f" for="partyEmail">상대방 이메일</label><input type="email" id="partyEmail" maxlength="120"></div>
+          <div><label class="f" for="note">메모 <span class="muted">(나만 봄, 선택)</span></label><input type="text" id="note" maxlength="300"></div>
+          <div><label class="f" for="companyName">우리 쪽 이름</label><input type="text" id="companyName" value="주식회사 구름사다리"></div>
+          <div><label class="f" for="companySigner">우리 쪽 서명자</label><input type="text" id="companySigner" value="대표이사 박지희"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. 계약서 PDF와 칸 배치</h2>
+        <div class="row">
+          <label class="btn">PDF 고르기<input type="file" id="pdfFile" accept="application/pdf" hidden></label>
+          <span class="muted" id="pdfName">아직 고르지 않았어요</span>
+        </div>
+        <label class="f" for="preset">칸 배치 불러오기</label>
+        <select id="preset"><option value="">직접 놓기</option></select>
+        <p class="muted">아래 단추를 누른 뒤 계약서 위를 끌어서 칸을 만들어요. 만든 칸은 끌어서 옮기고, 오른쪽 아래 점으로 크기를 바꿔요.</p>
+        <div class="tools" id="tools">
+          <button class="btn small" data-type="partySig">+ 상대방 서명</button>
+          <button class="btn small" data-type="partyText">+ 상대방이 적을 칸</button>
+          <button class="btn small" data-type="companyText">+ 우리가 미리 적을 칸</button>
+          <button class="btn small" data-type="companySig">+ 우리 서명(도장)</button>
+          <button class="btn small" data-type="date">+ 계약일</button>
+        </div>
+        <div class="pdf-wrap edit" id="pdf"><p class="muted" style="margin:10px">PDF를 고르면 여기에 보여요.</p></div>
+        <div id="fieldList" style="margin-top:12px"></div>
+      </div>
+
+      <div class="card">
+        <h2>3. 우리 쪽 서명(도장)</h2>
+        <p class="muted">계약서에 도장이 이미 찍혀 있어도 완료본의 쪽 아래 표시와 확인서에 쓰여요. '회사 도장으로 저장'을 누르면 구글 드라이브에 보관되어 다음부터 자동으로 들어가요.</p>
+        <canvas class="sigpad" id="coPad"></canvas>
+        <div class="row" style="margin-top:10px">
+          <button class="btn small" id="coClear">지우기</button>
+          <label class="btn small">도장 이미지 올리기<input type="file" id="coStamp" accept="image/*" hidden></label>
+          <button class="btn small" id="coSave">회사 도장으로 저장</button>
+          <span class="muted" id="coMsg"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>4. 보내기</h2>
+        <label class="check"><input type="checkbox" id="sendMail" checked> <span>상대방에게 서명 요청 메일 보내기 (끄면 링크만 만들어요)</span></label>
+        <div id="newErr" class="msg err" hidden></div>
+        <button class="btn primary" id="create" style="font-size:18px;padding:12px 28px">계약서 보내기</button>
+        <div id="created" class="msg ok" hidden></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import { api, b64ToBytes, bytesToB64, renderPdf, SignaturePad, fileToDataUrl, buildFinalPdf, downloadBytes, fileSafe, kst } from './sign.js';
+import { PRESETS } from './presets.js';
+
+const $ = id => document.getElementById(id);
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
+let KEY = store.get('cl_sign_key') || '';
+let ITEMS = [];
+const TYPE = {
+  partySig: { name: '상대방 서명', label: '상대방 서명', cls: 'party', w: .16, h: .04 },
+  partyText: { name: '상대방이 적을 칸', label: '입력 칸', cls: 'party', w: .24, h: .03 },
+  companyText: { name: '우리가 미리 적을 칸', label: '내용', cls: 'co', w: .24, h: .03 },
+  companySig: { name: '우리 서명(도장)', label: '우리 도장', cls: 'co', w: .09, h: .06 },
+  date: { name: '계약일(서명한 날)', label: '계약일', cls: 'co', w: .18, h: .025 }
+};
+
+/* ---------- 로그인 ---------- */
+let SEAL = '';
+async function login(k) {
+  const r = await api({ action: 'adminCheck', key: k });
+  SEAL = r.seal || '';
+  KEY = k; store.set('cl_sign_key', k);
+  $('login').hidden = true; $('app').hidden = false;
+  loadList();
+}
+$('loginBtn').onclick = async () => {
+  $('loginErr').hidden = true;
+  try { await login($('key').value); } catch (e) { $('loginErr').textContent = e.message; $('loginErr').hidden = false; }
+};
+$('key').onkeydown = e => { if (e.key === 'Enter') $('loginBtn').click(); };
+$('logout').onclick = () => { store.set('cl_sign_key', null); location.reload(); };
+document.querySelectorAll('.tabs [data-tab]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs [data-tab]').forEach(x => x.classList.toggle('on', x === b));
+  $('tab-list').hidden = b.dataset.tab !== 'list';
+  $('tab-new').hidden = b.dataset.tab !== 'new';
+  if (b.dataset.tab === 'new') setTimeout(() => { coPad.resize(); restoreCoSig(); }, 0);
+});
+
+/* ---------- 목록 ---------- */
+const STATUS = { waiting: '서명 대기', signed: '완료본 만드는 중', done: '체결 완료', canceled: '취소' };
+async function loadList() {
+  $('listMsg').innerHTML = '<p><span class="spin"></span> 불러오는 중…</p>';
+  try {
+    ITEMS = (await api({ action: 'adminList', key: KEY })).items;
+    $('listMsg').innerHTML = ITEMS.length ? '' : '<p class="muted">아직 보낸 계약이 없어요.</p>';
+  } catch (e) { $('listMsg').innerHTML = `<div class="msg err">${esc(e.message)}</div>`; return; }
+  $('rows').innerHTML = '';
+  for (const it of ITEMS) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><span class="status ${it.status}">${STATUS[it.status] || it.status}</span></td>
+      <td><b>${esc(it.title)}</b><div class="muted">${esc(it.id)}</div></td>
+      <td>${esc([it.partyName, it.partyOrg].filter(Boolean).join(' · '))}<div class="muted">${esc(it.partyEmail)}</div></td>
+      <td>${esc(kst(it.createdAt).slice(0, 16))}</td>
+      <td>${it.signedAt ? esc(kst(it.signedAt).slice(0, 16)) : ''}</td>
+      <td class="acts"></td>`;
+    const acts = tr.querySelector('.acts');
+    const add = (txt, fn, cls) => { const b = document.createElement('button'); b.className = 'btn small ' + (cls || ''); b.textContent = txt; b.style.margin = '2px'; b.onclick = () => fn(b); acts.appendChild(b); };
+    if (it.status === 'waiting') {
+      add('링크 복사', b => copy(it.link, b));
+      add('메일 다시 보내기', async b => { b.disabled = true; try { await api({ action: 'adminResend', key: KEY, id: it.id }); b.textContent = '보냈어요'; } catch (e) { b.textContent = e.message; } });
+      add('취소', async b => { if (!confirmInline(b)) return; try { await api({ action: 'adminCancel', key: KEY, id: it.id }); loadList(); } catch (e) { b.textContent = e.message; } }, 'danger');
+    }
+    if (it.status === 'signed') add('완료본 만들기', b => rebuild(it, b));
+    if (it.status === 'done') {
+      add('내려받기', async b => { b.disabled = true; try { const r = await api({ action: 'download', key: KEY, id: it.id }); downloadBytes(b64ToBytes(r.pdf), fileSafe(it.title) + '_서명완료.pdf'); } catch (e) { b.textContent = e.message; } b.disabled = false; });
+      if (it.finalUrl) { const a = document.createElement('a'); a.className = 'btn small'; a.style.margin = '2px'; a.href = it.finalUrl; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '드라이브에서 보기'; acts.appendChild(a); }
+    }
+    $('rows').appendChild(tr);
+  }
+  fillPresetOptions();
+}
+$('reload').onclick = loadList;
+function confirmInline(b) { if (b.dataset.sure) return true; b.dataset.sure = '1'; b.textContent = '한 번 더 누르면 취소'; return false; }
+async function copy(text, b) {
+  try { await navigator.clipboard.writeText(text); b.textContent = '복사했어요'; }
+  catch (e) { prompt('아래 링크를 복사하세요', text); }
+}
+async function rebuild(it, b) {
+  b.disabled = true; b.innerHTML = '<span class="spin"></span>';
+  try {
+    const c = (await api({ action: 'get', key: KEY, id: it.id })).contract;
+    const bytes = await buildFinalPdf(b64ToBytes(c.pdf), c);
+    await api({ action: 'finalize', key: KEY, id: it.id, pdf: bytesToB64(bytes) });
+    loadList();
+  } catch (e) { b.textContent = e.message; b.disabled = false; }
+}
+function esc(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+/* ---------- 칸 배치 ---------- */
+let pdfBytes = null, boxes = [], fields = [], mode = null, sel = null, seq = 1;
+$('pdfFile').onchange = async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  pdfBytes = new Uint8Array(await f.arrayBuffer());
+  $('pdfName').textContent = `${f.name} (${(f.size / 1024 / 1024).toFixed(1)}MB)`;
+  if (!$('title').value) $('title').value = f.name.replace(/\.pdf$/i, '').replace(/_/g, ' ');
+  try { boxes = await renderPdf($('pdf'), pdfBytes); } catch (err) { $('pdf').innerHTML = '<div class="msg err">PDF를 열지 못했어요.</div>'; return; }
+  boxes.forEach(attachDraw);
+  drawAll();
+};
+function fillPresetOptions() {
+  const s = $('preset'); const cur = s.value;
+  s.innerHTML = '<option value="">직접 놓기</option>';
+  PRESETS.forEach((p, i) => s.add(new Option('양식: ' + p.name, 'p' + i)));
+  ITEMS.filter(i => i.fields && i.fields.length).forEach(i => s.add(new Option('이전 계약과 같게: ' + i.title + ' (' + i.id + ')', 'c' + i.id)));
+  s.value = cur;
+}
+$('preset').onchange = () => {
+  const v = $('preset').value;
+  let src = [];
+  if (v.startsWith('p')) src = PRESETS[+v.slice(1)].fields;
+  else if (v.startsWith('c')) src = (ITEMS.find(i => i.id === v.slice(1)) || {}).fields || [];
+  fields = JSON.parse(JSON.stringify(src));
+  seq = fields.length + 1;
+  sel = null; drawAll();
+};
+document.querySelectorAll('#tools [data-type]').forEach(b => b.onclick = () => {
+  mode = mode === b.dataset.type ? null : b.dataset.type;
+  document.querySelectorAll('#tools [data-type]').forEach(x => x.classList.toggle('on', x.dataset.type === mode));
+});
+function attachDraw(box) {
+  box.addEventListener('pointerdown', e => {
+    if (!mode || e.target.closest('.fbox')) return;
+    const r = box.getBoundingClientRect();
+    const sx = (e.clientX - r.left) / r.width, sy = (e.clientY - r.top) / r.height;
+    const T = TYPE[mode];
+    const f = { id: 'f' + (seq++) + Math.random().toString(36).slice(2, 5), type: mode, page: +box.dataset.page, x: sx, y: sy, w: 0, h: 0, label: T.label, value: '', required: mode === 'partyText', cover: mode === 'date', align: mode === 'date' ? 'center' : 'left' };
+    fields.push(f); sel = f.id;
+    box.setPointerCapture(e.pointerId);
+    const move = ev => { f.w = Math.max(0, (ev.clientX - r.left) / r.width - sx); f.h = Math.max(0, (ev.clientY - r.top) / r.height - sy); drawBoxes(); };
+    const up = () => {
+      box.removeEventListener('pointermove', move); box.removeEventListener('pointerup', up);
+      if (f.w < .02 || f.h < .01) { f.w = T.w; f.h = T.h; }
+      clamp(f); mode = null; document.querySelectorAll('#tools [data-type]').forEach(x => x.classList.remove('on'));
+      drawAll();
+    };
+    box.addEventListener('pointermove', move); box.addEventListener('pointerup', up);
+    e.preventDefault();
+  });
+}
+function clamp(f) { f.x = Math.min(Math.max(0, f.x), 1 - f.w); f.y = Math.min(Math.max(0, f.y), 1 - f.h); f.w = Math.min(f.w, 1); f.h = Math.min(f.h, 1); }
+function drawAll() { drawBoxes(); drawList(); }
+function drawBoxes() {
+  document.querySelectorAll('#pdf .fbox').forEach(d => d.remove());
+  for (const f of fields) {
+    const box = boxes[f.page]; if (!box) continue;
+    const d = document.createElement('div');
+    d.className = `fbox ${TYPE[f.type].cls} ${sel === f.id ? 'sel' : ''}`;
+    Object.assign(d.style, { left: f.x * 100 + '%', top: f.y * 100 + '%', width: f.w * 100 + '%', height: f.h * 100 + '%' });
+    d.textContent = f.type === 'companyText' && f.value ? f.value : f.label;
+    const rs = document.createElement('div'); rs.className = 'rs'; d.appendChild(rs);
+    d.addEventListener('pointerdown', e => {
+      e.stopPropagation(); e.preventDefault();
+      sel = f.id;
+      const r = box.getBoundingClientRect();
+      const resize = e.target === rs;
+      const ox = e.clientX, oy = e.clientY, o = { ...f };
+      d.setPointerCapture(e.pointerId);
+      const move = ev => {
+        const dx = (ev.clientX - ox) / r.width, dy = (ev.clientY - oy) / r.height;
+        if (resize) { f.w = Math.max(.02, o.w + dx); f.h = Math.max(.01, o.h + dy); } else { f.x = o.x + dx; f.y = o.y + dy; }
+        clamp(f);
+        Object.assign(d.style, { left: f.x * 100 + '%', top: f.y * 100 + '%', width: f.w * 100 + '%', height: f.h * 100 + '%' });
+      };
+      const up = () => { d.removeEventListener('pointermove', move); d.removeEventListener('pointerup', up); drawAll(); };
+      d.addEventListener('pointermove', move); d.addEventListener('pointerup', up);
+    });
+    box.appendChild(d);
+  }
+}
+function drawList() {
+  const L = $('fieldList'); L.innerHTML = '';
+  if (!fields.length) { L.innerHTML = '<p class="muted">아직 칸이 없어요. 상대방 서명 칸은 꼭 하나 있어야 해요.</p>'; return; }
+  fields.forEach(f => {
+    const row = document.createElement('div');
+    row.className = 'fitem' + (sel === f.id ? ' sel' : '');
+    row.innerHTML = `<div class="t">${TYPE[f.type].name}<div class="muted">${f.page + 1}쪽</div></div><div class="in"></div><button class="btn small danger">빼기</button>`;
+    const inn = row.querySelector('.in');
+    const txt = (ph, key) => { const i = document.createElement('input'); i.type = 'text'; i.placeholder = ph; i.value = f[key] || ''; i.oninput = () => { f[key] = i.value; drawBoxes(); }; inn.appendChild(i); return i; };
+    const chk = (lab, key) => { const l = document.createElement('label'); const c = document.createElement('input'); c.type = 'checkbox'; c.checked = !!f[key]; c.onchange = () => { f[key] = c.checked; }; l.append(c, lab); inn.appendChild(l); };
+    txt('칸 이름', 'label');
+    if (f.type === 'companyText') txt('들어갈 내용', 'value');
+    if (f.type === 'partyText') { chk('꼭 채우기', 'required'); const l = document.createElement('label'); const c = document.createElement('input'); c.type = 'checkbox'; c.checked = f.prefill === 'email'; c.onchange = () => { f.prefill = c.checked ? 'email' : ''; }; l.append(c, '이메일 미리 채움'); inn.appendChild(l); }
+    if (f.type !== 'partySig' && f.type !== 'companySig') chk('밑글씨 가리기', 'cover');
+    row.querySelector('button').onclick = () => { fields = fields.filter(x => x !== f); drawAll(); };
+    row.onclick = e => { if (e.target.tagName === 'DIV' || e.target.classList.contains('t')) { sel = f.id; drawAll(); boxes[f.page] && boxes[f.page].scrollIntoView({ block: 'nearest' }); } };
+    L.appendChild(row);
+  });
+}
+
+/* ---------- 우리 쪽 서명 ---------- */
+const coPad = new SignaturePad($('coPad'));
+$('coClear').onclick = () => coPad.clear();
+$('coSave').onclick = async () => {
+  const png = coPad.toPng();
+  if (!png) { $('coMsg').textContent = '먼저 도장 이미지를 올려 주세요.'; return; }
+  $('coSave').disabled = true; $('coMsg').textContent = '저장하는 중…';
+  try { await api({ action: 'adminSaveSeal', key: KEY, seal: png }); SEAL = png; $('coMsg').textContent = '저장했어요. 다음부터 자동으로 들어가요.'; }
+  catch (e) { $('coMsg').textContent = e.message; }
+  $('coSave').disabled = false;
+};
+$('coStamp').onchange = async e => { const f = e.target.files[0]; if (f) await coPad.loadImage(await fileToDataUrl(f)); };
+let coRestored = false;
+async function restoreCoSig() { if (coRestored) return; coRestored = true; if (SEAL) await coPad.loadImage(SEAL); }
+
+/* ---------- 보내기 ---------- */
+$('create').onclick = async () => {
+  const err = m => { $('newErr').textContent = m; $('newErr').hidden = false; };
+  $('newErr').hidden = true; $('created').hidden = true;
+  const v = id => $(id).value.trim();
+  if (!v('title')) return err('계약서 이름을 적어 주세요.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('partyEmail'))) return err('상대방 이메일을 확인해 주세요.');
+  if (!pdfBytes) return err('계약서 PDF를 골라 주세요.');
+  if (!fields.some(f => f.type === 'partySig')) return err('상대방 서명 칸을 하나 놓아 주세요.');
+  if (fields.some(f => f.page >= boxes.length)) return err('PDF 쪽수보다 뒤에 놓인 칸이 있어요. 칸 배치를 확인해 주세요.');
+  const empty = fields.find(f => f.type === 'companyText' && !f.value);
+  if (empty && !$('create').dataset.sure) { $('create').dataset.sure = '1'; return err(`'${empty.label}' 칸이 비어 있어요. 비운 채로 보내려면 한 번 더 누르세요.`); }
+  const companySignature = coPad.toPng();
+  if (!companySignature) return err('우리 쪽 서명이나 도장을 넣어 주세요.');
+  const b = $('create'); b.disabled = true; b.innerHTML = '<span class="spin"></span> 보내는 중…';
+  try {
+    const r = await api({
+      action: 'adminCreate', key: KEY, title: v('title'), partyName: v('partyName'), partyOrg: v('partyOrg'), partyEmail: v('partyEmail'),
+      companyName: v('companyName'), companySigner: v('companySigner'), note: v('note'),
+      pdf: bytesToB64(pdfBytes), companySignature, fields, sendMail: $('sendMail').checked
+    });
+    $('created').innerHTML = `${r.mailed ? '상대방에게 서명 요청 메일을 보냈어요.' : '서명 링크를 만들었어요.'}<br>문서 번호 ${esc(r.id)}<br><input type="text" readonly value="${esc(r.link)}" style="margin-top:8px" onclick="this.select()">`;
+    $('created').hidden = false;
+    delete b.dataset.sure;
+    loadList();
+  } catch (e) { err(e.message); }
+  b.disabled = false; b.textContent = '계약서 보내기';
+};
+
+/* ---------- 시작 ---------- */
+fillPresetOptions();
+if (KEY) login(KEY).catch(() => { $('login').hidden = false; });
+else $('login').hidden = false;
+</script>
+</body>
+</html>
