@@ -117,7 +117,8 @@ async function setupSign() {
     l.append(f.label);
     if (!f.required) { const s = document.createElement('span'); s.className = 'muted'; s.textContent = ' (선택)'; l.append(s); }
     const i = document.createElement('input'); i.type = 'text'; i.id = 'v_' + f.id; i.maxLength = 200; i.dataset.fid = f.id;
-    if (f.prefill === 'email') i.value = C.partyEmail || '';
+    if (f.value) i.value = f.value;
+    if (f.prefill === 'email' && !i.value) i.value = C.partyEmail || '';
     extra.append(l, i);
   });
   pad = new SignaturePad($('pad'));
