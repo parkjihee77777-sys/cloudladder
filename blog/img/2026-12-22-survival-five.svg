@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="Pretendard, 'Noto Sans CJK KR', sans-serif">
+  <rect x="2" y="2" width="956" height="516" rx="20" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#3D3A33">생존 한국어는 다섯 가지 상황부터</text>
+  <text x="40" y="96" font-size="18" fill="#4A7A52">상황마다 문장 하나를 통째로 먼저 익힙니다</text>
+  <g font-size="21" fill="#3D3A33">
+    <rect x="40" y="124" width="276" height="150" rx="16" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+    <text x="178" y="168" font-size="24" font-weight="700" text-anchor="middle">급할 때</text>
+    <text x="178" y="222" text-anchor="middle">"도와주세요."</text>
+    <rect x="342" y="124" width="276" height="150" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="480" y="168" font-size="24" font-weight="700" text-anchor="middle">허락 받을 때</text>
+    <text x="480" y="222" text-anchor="middle">"화장실 가도 돼요?"</text>
+    <rect x="644" y="124" width="276" height="150" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="782" y="168" font-size="24" font-weight="700" text-anchor="middle">모를 때</text>
+    <text x="782" y="222" text-anchor="middle">"다시 말해 주세요."</text>
+    <rect x="191" y="298" width="276" height="150" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="329" y="342" font-size="24" font-weight="700" text-anchor="middle">몸 상태</text>
+    <text x="329" y="396" text-anchor="middle">"배가 아파요."</text>
+    <rect x="493" y="298" width="276" height="150" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="631" y="342" font-size="24" font-weight="700" text-anchor="middle">친구와</text>
+    <text x="631" y="396" text-anchor="middle">"같이 하자."</text>
+  </g>
+  <text x="40" y="488" font-size="16" fill="#3D3A33">구름사다리가 정리한 교실 표현 예시입니다. 상황별 전체 문장은 본문 표에 있습니다.</text>
+</svg>

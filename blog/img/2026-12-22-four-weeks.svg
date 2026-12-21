@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="Pretendard, 'Noto Sans CJK KR', sans-serif">
+  <rect x="2" y="2" width="956" height="396" rx="20" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#3D3A33">첫 4주, 이 순서로 늘려 갑니다</text>
+  <text x="40" y="96" font-size="18" fill="#4A7A52">하루 2~3문장, 같은 상황에서 여러 번</text>
+  <g fill="#3D3A33" text-anchor="middle">
+    <rect x="40" y="130" width="196" height="170" rx="16" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+    <text x="138" y="176" font-size="24" font-weight="700">1주</text>
+    <text x="138" y="222" font-size="21">급할 때·</text>
+    <text x="138" y="254" font-size="21">허락 받을 때</text>
+    <rect x="270" y="130" width="196" height="170" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="368" y="176" font-size="24" font-weight="700">2주</text>
+    <text x="368" y="222" font-size="21">모를 때·</text>
+    <text x="368" y="254" font-size="21">몸 상태</text>
+    <rect x="500" y="130" width="196" height="170" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="598" y="176" font-size="24" font-weight="700">3주</text>
+    <text x="598" y="222" font-size="21">수업 지시</text>
+    <text x="598" y="254" font-size="21">알아듣기</text>
+    <rect x="730" y="130" width="196" height="170" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="828" y="176" font-size="24" font-weight="700">4주</text>
+    <text x="828" y="222" font-size="21">친구와</text>
+    <text x="828" y="254" font-size="21">주고받기</text>
+  </g>
+  <g stroke="#3D3A33" stroke-width="3" fill="none"><path d="M240 215 h26 m-8 -8 l8 8 l-8 8"/><path d="M470 215 h26 m-8 -8 l8 8 l-8 8"/><path d="M700 215 h26 m-8 -8 l8 8 l-8 8"/></g>
+  <text x="40" y="352" font-size="16" fill="#3D3A33">구름사다리가 제안하는 순서 예시입니다. 학생의 한국어 수준에 맞게 앞뒤를 바꿔도 됩니다.</text>
+</svg>
