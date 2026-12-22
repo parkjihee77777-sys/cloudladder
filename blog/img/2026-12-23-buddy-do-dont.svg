@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="Pretendard, 'Noto Sans CJK KR', sans-serif">
+  <rect x="2" y="2" width="956" height="436" rx="20" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#3D3A33">도우미는 답 대신 힌트를 줍니다</text>
+  <rect x="40" y="94" width="430" height="300" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+  <text x="70" y="140" font-size="24" font-weight="700" fill="#4A7A52">할 일</text>
+  <g font-size="20" fill="#3D3A33">
+    <text x="70" y="190">· 몇 쪽인지 손가락으로 가리키기</text>
+    <text x="70" y="235">· 쉬운 말로 한 번 더 말해 주기</text>
+    <text x="70" y="280">· 급식·이동 때 함께 가기</text>
+    <text x="70" y="325">· 모르면 선생님께 같이 가기</text>
+  </g>
+  <rect x="490" y="94" width="430" height="300" rx="16" fill="#FFFFFF" stroke="#3D3A33" stroke-width="2"/>
+  <text x="520" y="140" font-size="24" font-weight="700" fill="#3D3A33">하지 않을 일</text>
+  <g font-size="20" fill="#3D3A33">
+    <text x="520" y="190">· 답을 대신 써 주기</text>
+    <text x="520" y="235">· 대신 말해 주기</text>
+    <text x="520" y="280">· 쉬는 시간 내내 붙어 있기</text>
+    <text x="520" y="325">· 혼자 해결하려고 애쓰기</text>
+  </g>
+  <text x="40" y="422" font-size="16" fill="#3D3A33">도우미 학생에게 첫날 10분 동안 이 표로 안내합니다.</text>
+</svg>

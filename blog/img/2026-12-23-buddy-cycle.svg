@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="Pretendard, 'Noto Sans CJK KR', sans-serif">
+  <rect x="2" y="2" width="956" height="396" rx="20" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#3D3A33">짝 도우미, 네 단계로 운영합니다</text>
+  <text x="40" y="96" font-size="18" fill="#4A7A52">고르고, 가르치고, 바꾸고, 돌아봅니다</text>
+  <g fill="#3D3A33" text-anchor="middle">
+    <rect x="40" y="130" width="196" height="170" rx="16" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+    <text x="138" y="180" font-size="26" font-weight="700">고르기</text>
+    <text x="138" y="226" font-size="19">지원한 학생 중</text>
+    <text x="138" y="256" font-size="19">1~2명</text>
+    <rect x="270" y="130" width="196" height="170" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="368" y="180" font-size="26" font-weight="700">가르치기</text>
+    <text x="368" y="226" font-size="19">할 일과</text>
+    <text x="368" y="256" font-size="19">하지 않을 일</text>
+    <rect x="500" y="130" width="196" height="170" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="598" y="180" font-size="26" font-weight="700">바꾸기</text>
+    <text x="598" y="226" font-size="19">2~4주마다</text>
+    <text x="598" y="256" font-size="19">새 도우미</text>
+    <rect x="730" y="130" width="196" height="170" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="828" y="180" font-size="26" font-weight="700">돌아보기</text>
+    <text x="828" y="226" font-size="19">주 1회</text>
+    <text x="828" y="256" font-size="19">두 학생에게 묻기</text>
+  </g>
+  <g stroke="#3D3A33" stroke-width="3" fill="none"><path d="M240 215 h26 m-8 -8 l8 8 l-8 8"/><path d="M470 215 h26 m-8 -8 l8 8 l-8 8"/><path d="M700 215 h26 m-8 -8 l8 8 l-8 8"/></g>
+  <text x="40" y="352" font-size="16" fill="#3D3A33">구름사다리가 연구를 바탕으로 정리한 운영 순서 예시입니다. 학급 상황에 맞게 바꿔 씁니다.</text>
+</svg>
