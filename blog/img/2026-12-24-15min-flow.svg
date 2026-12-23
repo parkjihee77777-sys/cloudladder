@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="Pretendard, 'Noto Sans CJK KR', sans-serif">
+  <rect x="2" y="2" width="956" height="396" rx="20" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#3D3A33">15분 다문화 이해교육, 세 부분으로 나눕니다</text>
+  <text x="40" y="96" font-size="18" fill="#4A7A52">짧게 열고, 함께 활동하고, 한 문장으로 나눕니다</text>
+  <g fill="#3D3A33" text-anchor="middle">
+    <rect x="40" y="130" width="230" height="170" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="155" y="178" font-size="26" font-weight="700">열기 3분</text>
+    <text x="155" y="224" font-size="19">오늘 할 활동과</text>
+    <text x="155" y="254" font-size="19">질문 하나 제시</text>
+    <rect x="310" y="130" width="340" height="170" rx="16" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+    <text x="480" y="178" font-size="26" font-weight="700">활동 9분</text>
+    <text x="480" y="224" font-size="19">2~3명 모둠으로</text>
+    <text x="480" y="254" font-size="19">읽기·말하기·찾기</text>
+    <rect x="690" y="130" width="230" height="170" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="805" y="178" font-size="26" font-weight="700">나누기 3분</text>
+    <text x="805" y="224" font-size="19">알게 된 점을</text>
+    <text x="805" y="254" font-size="19">한 문장으로</text>
+  </g>
+  <g stroke="#3D3A33" stroke-width="3" fill="none"><path d="M274 215 h32 m-8 -8 l8 8 l-8 8"/><path d="M654 215 h32 m-8 -8 l8 8 l-8 8"/></g>
+  <text x="40" y="352" font-size="16" fill="#3D3A33">주 1회, 6주 이상 이어 합니다. 구름사다리가 연구를 바탕으로 정리한 수업 흐름 예시입니다.</text>
+</svg>
