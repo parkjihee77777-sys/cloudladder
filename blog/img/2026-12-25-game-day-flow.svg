@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="Pretendard, 'Noto Sans CJK KR', sans-serif">
+  <rect x="2" y="2" width="956" height="396" rx="20" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#3D3A33">게임 속 하루는 네 장면으로 흘러갑니다</text>
+  <text x="40" y="96" font-size="18" fill="#4A7A52">16일 동안 하루씩, 반 친구 15명을 만납니다</text>
+  <g fill="#3D3A33" text-anchor="middle">
+    <rect x="40" y="130" width="190" height="170" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="135" y="178" font-size="25" font-weight="700">아침 · 집</text>
+    <text x="135" y="224" font-size="19">엄마와 인사하고</text>
+    <text x="135" y="254" font-size="19">학교로 갑니다</text>
+    <rect x="270" y="130" width="190" height="170" rx="16" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+    <text x="365" y="178" font-size="25" font-weight="700">학교</text>
+    <text x="365" y="224" font-size="19">친구 두 명을 골라</text>
+    <text x="365" y="254" font-size="19">어떻게 할지 고릅니다</text>
+    <rect x="500" y="130" width="190" height="170" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="595" y="178" font-size="25" font-weight="700">저녁 · 식탁</text>
+    <text x="595" y="224" font-size="19">가족과 오늘을</text>
+    <text x="595" y="254" font-size="19">돌아봅니다</text>
+    <rect x="730" y="130" width="190" height="170" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="825" y="178" font-size="25" font-weight="700">복습 놀이</text>
+    <text x="825" y="224" font-size="19">오늘 배운 낱말을</text>
+    <text x="825" y="254" font-size="19">다시 찾아봅니다</text>
+  </g>
+  <g stroke="#3D3A33" stroke-width="3" fill="none"><path d="M233 215 h32 m-8 -8 l8 8 l-8 8"/><path d="M463 215 h32 m-8 -8 l8 8 l-8 8"/><path d="M693 215 h32 m-8 -8 l8 8 l-8 8"/></g>
+  <text x="40" y="352" font-size="16" fill="#3D3A33">자료: 주식회사 구름사다리 홈페이지(cloudladder.co.kr, 2026)의 「전학생 반장되기」 소개</text>
+</svg>
