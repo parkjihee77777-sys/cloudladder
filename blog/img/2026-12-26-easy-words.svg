@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="Pretendard, 'Noto Sans CJK KR', sans-serif">
+  <rect x="2" y="2" width="956" height="456" rx="20" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#3D3A33">통역 전에 쉬운 말로 바꿉니다</text>
+  <text x="40" y="96" font-size="18" fill="#4A7A52">짧고 쉬운 문장이 통역도 정확합니다</text>
+  <g font-size="21" fill="#3D3A33">
+    <rect x="40" y="122" width="400" height="52" rx="12" fill="#fff" stroke="#3D3A33" stroke-width="2"/>
+    <text x="60" y="156">"교우관계가 원만합니다."</text>
+    <rect x="520" y="122" width="400" height="52" rx="12" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="540" y="156">"친구들과 잘 지냅니다."</text>
+    <rect x="40" y="190" width="400" height="52" rx="12" fill="#fff" stroke="#3D3A33" stroke-width="2"/>
+    <text x="60" y="224">"수행평가를 제출해야 합니다."</text>
+    <rect x="520" y="190" width="400" height="52" rx="12" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="540" y="224">"금요일까지 숙제를 내야 합니다."</text>
+    <rect x="40" y="258" width="400" height="52" rx="12" fill="#fff" stroke="#3D3A33" stroke-width="2"/>
+    <text x="60" y="292">"현장체험학습 동의서 회신 바랍니다."</text>
+    <rect x="520" y="258" width="400" height="52" rx="12" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="540" y="292">"소풍 종이에 이름을 써서 보내 주세요."</text>
+  </g>
+  <g stroke="#3D3A33" stroke-width="3" fill="none"><path d="M450 148 h58 m-8 -8 l8 8 l-8 8"/><path d="M450 216 h58 m-8 -8 l8 8 l-8 8"/><path d="M450 284 h58 m-8 -8 l8 8 l-8 8"/></g>
+  <rect x="40" y="334" width="880" height="64" rx="14" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+  <text x="60" y="374" font-size="20" font-weight="700" fill="#3D3A33">가정통신문 367건 분석: 학교 안내에 자주 쓰인 낱말의 92%가 한자어</text>
+  <text x="40" y="432" font-size="16" fill="#3D3A33">자료: 손효정(2025). 한 초등학교의 1년 치 가정통신문 분석. 바꾼 문장은 구름사다리가 만든 예시입니다.</text>
+</svg>

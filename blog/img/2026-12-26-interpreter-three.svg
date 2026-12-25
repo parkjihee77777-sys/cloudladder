@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="Pretendard, 'Noto Sans CJK KR', sans-serif">
+  <rect x="2" y="2" width="956" height="416" rx="20" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#3D3A33">학부모 상담 통역, 세 곳에 요청합니다</text>
+  <text x="40" y="96" font-size="18" fill="#4A7A52">급할 때는 전화, 미리 잡은 상담은 가족센터나 교육청</text>
+  <g fill="#3D3A33" text-anchor="middle">
+    <rect x="40" y="128" width="280" height="200" rx="16" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+    <text x="180" y="176" font-size="25" font-weight="700">다누리콜센터</text>
+    <text x="180" y="214" font-size="22" font-weight="700">1577-1366</text>
+    <text x="180" y="254" font-size="18">전화 통역</text>
+    <text x="180" y="284" font-size="18">15개 언어</text>
+    <rect x="340" y="128" width="280" height="200" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="480" y="176" font-size="25" font-weight="700">가족센터</text>
+    <text x="480" y="214" font-size="20">통·번역 서비스</text>
+    <text x="480" y="254" font-size="18">센터별 1~4개 언어</text>
+    <text x="480" y="284" font-size="18">학교 이용 때도 지원</text>
+    <rect x="640" y="128" width="280" height="200" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="780" y="176" font-size="25" font-weight="700">교육청·학교</text>
+    <text x="780" y="214" font-size="20">다문화언어강사 등</text>
+    <text x="780" y="254" font-size="18">상담 통역</text>
+    <text x="780" y="284" font-size="18">가정통신문 번역</text>
+  </g>
+  <text x="40" y="372" font-size="16" fill="#3D3A33">자료: 성평등가족부, 한국건강가정진흥원 다누리, 인천광역시(2026), 경기도교육청(2025).</text>
+  <text x="40" y="396" font-size="16" fill="#3D3A33">교육청 지원은 시도마다 이름과 방식이 다릅니다.</text>
+</svg>
