@@ -1,0 +1,22 @@
+name: IndexNow
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "제출할 주소(공백으로 구분)"
+        required: true
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Submit URLs to IndexNow (Bing, Naver 등)
+        env:
+          URLS: ${{ inputs.urls }}
+        run: |
+          LIST=$(python3 -c 'import json,os;print(json.dumps(os.environ["URLS"].split()))')
+          BODY="{\"host\":\"cloudladder.co.kr\",\"key\":\"c787c02a695bab479191af8aceda9822\",\"keyLocation\":\"https://cloudladder.co.kr/c787c02a695bab479191af8aceda9822.txt\",\"urlList\":$LIST}"
+          echo "$BODY"
+          for EP in https://api.indexnow.org/indexnow https://www.bing.com/indexnow https://searchadvisor.naver.com/indexnow; do
+            CODE=$(curl -s -o /tmp/out -w "%{http_code}" -X POST "$EP" -H "Content-Type: application/json; charset=utf-8" -d "$BODY")
+            echo "$EP -> HTTP $CODE"; cat /tmp/out; echo
+          done
