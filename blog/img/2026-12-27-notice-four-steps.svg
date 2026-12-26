@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="Pretendard, 'Noto Sans CJK KR', sans-serif">
+  <rect x="2" y="2" width="956" height="416" rx="20" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#3D3A33">가정통신문 번역, 네 단계로 보냅니다</text>
+  <text x="40" y="96" font-size="18" fill="#4A7A52">번역을 맡기기 전에 한국어부터 쉽게 다듬습니다</text>
+  <g fill="#3D3A33" text-anchor="middle">
+    <rect x="40" y="128" width="200" height="190" rx="16" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+    <text x="140" y="172" font-size="34" font-weight="700">1</text>
+    <text x="140" y="218" font-size="21" font-weight="700">쉬운 한국어로</text>
+    <text x="140" y="248" font-size="21" font-weight="700">다듬기</text>
+    <text x="140" y="290" font-size="16">한 문장에 한 내용</text>
+    <rect x="265" y="128" width="200" height="190" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="365" y="172" font-size="34" font-weight="700">2</text>
+    <text x="365" y="218" font-size="21" font-weight="700">가족센터에</text>
+    <text x="365" y="248" font-size="21" font-weight="700">번역 요청</text>
+    <text x="365" y="290" font-size="16">센터별 1~4개 언어</text>
+    <rect x="490" y="128" width="200" height="190" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="590" y="172" font-size="34" font-weight="700">3</text>
+    <text x="590" y="218" font-size="21" font-weight="700">한국어 원문과</text>
+    <text x="590" y="248" font-size="21" font-weight="700">함께 보내기</text>
+    <text x="590" y="290" font-size="16">날짜·준비물은 숫자로</text>
+    <rect x="715" y="128" width="200" height="190" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="815" y="172" font-size="34" font-weight="700">4</text>
+    <text x="815" y="218" font-size="21" font-weight="700">받았는지</text>
+    <text x="815" y="248" font-size="21" font-weight="700">확인하기</text>
+    <text x="815" y="290" font-size="16">회신란에 체크 한 칸</text>
+  </g>
+  <text x="40" y="368" font-size="16" fill="#3D3A33">자료: 성평등가족부 가족센터 운영 안내, 한아름(2018).</text>
+  <text x="40" y="392" font-size="16" fill="#3D3A33">급한 안내는 다누리콜센터(1577-1366)의 3자 통화 통역을 씁니다.</text>
+</svg>
