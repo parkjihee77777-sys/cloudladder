@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="Pretendard, 'Noto Sans CJK KR', sans-serif">
   <rect x="2" y="2" width="956" height="436" rx="20" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
   <text x="40" y="62" font-size="30" font-weight="700" fill="#3D3A33">연구로 본 가정통신문 번역</text>
-  <text x="40" y="96" font-size="18" fill="#4A7A52">모국어로 보내면 도움이 되고, 번역기만으로는 부족합니다</text>
+  <text x="40" y="96" font-size="18" fill="#4A7A52">모국어로 보내면 도움이 되고, 번역의 질도 중요합니다</text>
   <g fill="#3D3A33">
     <rect x="40" y="124" width="430" height="230" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
     <text x="64" y="166" font-size="20" font-weight="700">모국어로 번역한 알림장</text>
@@ -11,10 +11,10 @@
     <text x="64" y="318" font-size="17">긍정적 효과 (신하영, 2022)</text>
     <rect x="490" y="124" width="430" height="230" rx="16" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
     <text x="514" y="166" font-size="20" font-weight="700">자주 쓰는 통신문 낱말 100개</text>
-    <text x="514" y="222" font-size="44" font-weight="700">약 15%</text>
-    <text x="514" y="256" font-size="17">추가 번역이나 수정이 필요</text>
-    <text x="514" y="292" font-size="17">결혼이민 여성 10명 조사: 번역 서비스가</text>
-    <text x="514" y="318" font-size="17">구글 번역보다 나았음 (한아름, 2018)</text>
+    <text x="514" y="222" font-size="44" font-weight="700">15개</text>
+    <text x="514" y="256" font-size="17">참여자가 손봐야 한다고 꼽은 낱말과 겹침</text>
+    <text x="514" y="292" font-size="17">결혼이민 여성 10명: 번역 서비스 번역문을</text>
+    <text x="514" y="318" font-size="17">구글 번역보다 잘 이해 (한아름, 2018)</text>
   </g>
   <text x="40" y="396" font-size="16" fill="#3D3A33">자료: 신하영(2022), 교정상담학연구 7(2) / 한아름(2018), The Journal of Transdisciplinary Studies 2(2).</text>
 </svg>
