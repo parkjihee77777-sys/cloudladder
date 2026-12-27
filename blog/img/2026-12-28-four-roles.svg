@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="Pretendard, 'Noto Sans CJK KR', sans-serif">
+  <rect x="2" y="2" width="956" height="416" rx="20" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#3D3A33">이중언어 강사가 학교에서 하는 일</text>
+  <text x="40" y="96" font-size="18" fill="#4A7A52">한 학교 채용 공고에 적힌 담당 업무 네 가지</text>
+  <g fill="#3D3A33" text-anchor="middle">
+    <rect x="40" y="128" width="200" height="190" rx="16" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+    <text x="140" y="172" font-size="34" font-weight="700">1</text>
+    <text x="140" y="218" font-size="21" font-weight="700">모국어 지도와</text>
+    <text x="140" y="248" font-size="21" font-weight="700">생활지도</text>
+    <text x="140" y="290" font-size="16">학생의 첫 언어로</text>
+    <rect x="265" y="128" width="200" height="190" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="365" y="172" font-size="34" font-weight="700">2</text>
+    <text x="365" y="218" font-size="21" font-weight="700">한국어학급 보조와</text>
+    <text x="365" y="248" font-size="21" font-weight="700">협력수업</text>
+    <text x="365" y="290" font-size="16">교사와 함께 수업</text>
+    <rect x="490" y="128" width="200" height="190" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="590" y="172" font-size="34" font-weight="700">3</text>
+    <text x="590" y="218" font-size="21" font-weight="700">학생·학부모</text>
+    <text x="590" y="248" font-size="21" font-weight="700">상담과 통·번역</text>
+    <text x="590" y="290" font-size="16">가정과 학교 통역</text>
+    <rect x="715" y="128" width="200" height="190" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="815" y="172" font-size="34" font-weight="700">4</text>
+    <text x="815" y="218" font-size="21" font-weight="700">그 밖의</text>
+    <text x="815" y="248" font-size="21" font-weight="700">교육활동</text>
+    <text x="815" y="290" font-size="16">학교가 정하는 일</text>
+  </g>
+  <text x="40" y="368" font-size="16" fill="#3D3A33">자료: 경기 안성 광덕초등학교 2025학년도 이중언어강사 채용 공고.</text>
+  <text x="40" y="392" font-size="16" fill="#3D3A33">업무 범위는 시도와 학교마다 다릅니다.</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="Pretendard, 'Noto Sans CJK KR', sans-serif">
+  <rect x="2" y="2" width="956" height="436" rx="20" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#3D3A33">이중언어 강사를 뽑는 두 가지 방식</text>
+  <text x="40" y="96" font-size="18" fill="#4A7A52">우리 시도가 어느 방식인지 교육(지원)청에 먼저 묻습니다</text>
+  <g fill="#3D3A33">
+    <rect x="40" y="124" width="430" height="230" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="64" y="168" font-size="24" font-weight="700">① 교육청이 인력풀을 만듭니다</text>
+    <text x="64" y="212" font-size="19">예: 경상남도교육청</text>
+    <text x="64" y="246" font-size="19">2026년 2월 3일~10일 모집</text>
+    <text x="64" y="280" font-size="19">50명 안팎 새로 뽑고 87명 유지</text>
+    <text x="64" y="314" font-size="19">서류 심사 뒤 면접</text>
+    <rect x="490" y="124" width="430" height="230" rx="16" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+    <text x="514" y="168" font-size="24" font-weight="700">② 학교가 직접 공고를 냅니다</text>
+    <text x="514" y="212" font-size="19">예: 경기도 학교들</text>
+    <text x="514" y="246" font-size="19">광덕초 2025년 2월 6일~12일</text>
+    <text x="514" y="280" font-size="19">안산 지역 고교 2026년 12월 24일</text>
+    <text x="514" y="314" font-size="19">학기 중 추가 모집도 있음</text>
+  </g>
+  <text x="40" y="392" font-size="16" fill="#3D3A33">자료: 경상남도교육청 공고 제2026-50호, 광덕초등학교(2025), 경기도안산교육지원청 채용공고 게시판.</text>
+  <text x="40" y="416" font-size="16" fill="#3D3A33">확인한 정기 모집 공고는 새 학년 전(12~2월)에 나왔습니다.</text>
+</svg>
