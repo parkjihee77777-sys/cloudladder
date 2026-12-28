@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="Pretendard, 'Noto Sans CJK KR', sans-serif">
+  <rect x="2" y="2" width="956" height="456" rx="20" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#3D3A33">연구로 본 방과후 다문화 활동</text>
+  <text x="40" y="96" font-size="18" fill="#4A7A52">함께 하고, 친구 관계를 살피고, 꾸준히 합니다</text>
+  <g fill="#3D3A33">
+    <rect x="40" y="124" width="276" height="250" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="62" y="164" font-size="20" font-weight="700">함께 하기</text>
+    <text x="62" y="214" font-size="34" font-weight="700" fill="#4A7A52">아동 18명</text>
+    <text x="62" y="252" font-size="17">이주배경·비이주배경 아동이</text>
+    <text x="62" y="278" font-size="17">3년간 같은 프로그램 참여</text>
+    <text x="62" y="304" font-size="17">두 집단 모두 친구 관계</text>
+    <text x="62" y="330" font-size="17">학교생활이 좋아졌다고 말함</text>
+    <rect x="342" y="124" width="276" height="250" rx="16" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+    <text x="364" y="164" font-size="20" font-weight="700">친구 관계</text>
+    <text x="364" y="214" font-size="34" font-weight="700">초등생 827명</text>
+    <text x="364" y="252" font-size="17">방과후 돌봄 이용 아동 조사</text>
+    <text x="364" y="278" font-size="17">다문화가정 아동의 적응과</text>
+    <text x="364" y="304" font-size="17">관련된 요인은</text>
+    <text x="364" y="330" font-size="17" font-weight="700">또래 관계</text>
+    <rect x="644" y="124" width="276" height="250" rx="16" fill="#FFFFFF" stroke="#3D3A33" stroke-width="2"/>
+    <text x="666" y="164" font-size="20" font-weight="700">꾸준히 하기</text>
+    <text x="666" y="214" font-size="34" font-weight="700" fill="#4A7A52">연구 17편</text>
+    <text x="666" y="252" font-size="17">유아·아동 다문화교육</text>
+    <text x="666" y="278" font-size="17">프로그램을 모아 분석</text>
+    <text x="666" y="304" font-size="17">11~20회 운영한</text>
+    <text x="666" y="330" font-size="17">프로그램의 효과가 큼</text>
+  </g>
+  <text x="40" y="416" font-size="16" fill="#3D3A33">자료: 김혜미 외(2024), 김순규 외(2016), 최혜영(2015).</text>
+</svg>
