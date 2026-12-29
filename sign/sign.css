@@ -3,8 +3,8 @@
 :root { --green: #4A7A52; --ink: #3D3A33; --cream: #FBF7EE; --mint: #DCE8C8; --yellow: #F2C94C; --red: #B4483A; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--cream); color: var(--ink); font-family: "Pretendard", system-ui, sans-serif; line-height: 1.7; word-break: keep-all; }
-header.site { display: flex; align-items: center; justify-content: space-between; max-width: 960px; margin: 0 auto; padding: 20px 22px 6px; }
-header.site a.logo { font-family: "210 Claytoy", "Pretendard", sans-serif; font-weight: 700; font-size: 24px; color: var(--green); text-decoration: none; }
+header.site { display: flex; align-items: center; justify-content: space-between; max-width: 960px; margin: 0 auto; padding: 14px 22px 4px; }
+header.site a.logo { display: block; flex-shrink: 0; width: 89px; height: 60px; background: url("https://cloudladder.co.kr/logo-full.png") left center / contain no-repeat; text-indent: 120%; white-space: nowrap; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 header.site span { font-size: 14px; opacity: .75; }
 main { max-width: 960px; margin: 0 auto; padding: 8px 22px 80px; font-size: 16.5px; }
 h1 { font-family: "210 Claytoy", "Pretendard", sans-serif; color: var(--green); font-size: 30px; line-height: 1.35; margin: 14px 0 6px; }
