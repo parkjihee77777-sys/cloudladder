@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="Pretendard, 'Noto Sans CJK KR', 'Noto Sans CJK SC', sans-serif">
+  <rect x="2" y="2" width="956" height="496" rx="20" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#3D3A33">교실에서 먼저 쓰는 중국어 인사말 6개</text>
+  <text x="40" y="96" font-size="18" fill="#4A7A52">하루 한 개씩, 친구에게 소리를 먼저 들어 봅니다</text>
+  <g fill="#3D3A33">
+    <rect x="40" y="122" width="276" height="150" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="62" y="172" font-size="36" font-weight="700">你好</text>
+    <text x="62" y="208" font-size="20" fill="#4A7A52">nǐ hǎo · 니 하오</text>
+    <text x="62" y="246" font-size="20" font-weight="700">안녕</text>
+    <rect x="342" y="122" width="276" height="150" rx="16" fill="#FFFFFF" stroke="#3D3A33" stroke-width="2"/>
+    <text x="364" y="172" font-size="36" font-weight="700">谢谢</text>
+    <text x="364" y="208" font-size="20" fill="#4A7A52">xièxie · 셰셰</text>
+    <text x="364" y="246" font-size="20" font-weight="700">고마워</text>
+    <rect x="644" y="122" width="276" height="150" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="666" y="172" font-size="36" font-weight="700">再见</text>
+    <text x="666" y="208" font-size="20" fill="#4A7A52">zàijiàn · 짜이젠</text>
+    <text x="666" y="246" font-size="20" font-weight="700">또 만나</text>
+    <rect x="40" y="292" width="276" height="150" rx="16" fill="#FFFFFF" stroke="#3D3A33" stroke-width="2"/>
+    <text x="62" y="342" font-size="36" font-weight="700">对不起</text>
+    <text x="62" y="378" font-size="20" fill="#4A7A52">duìbùqǐ · 뚜이부치</text>
+    <text x="62" y="416" font-size="20" font-weight="700">미안해</text>
+    <rect x="342" y="292" width="276" height="150" rx="16" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+    <text x="364" y="342" font-size="36" font-weight="700">不客气</text>
+    <text x="364" y="378" font-size="20">bú kèqi · 부 커치</text>
+    <text x="364" y="416" font-size="20" font-weight="700">천만에</text>
+    <rect x="644" y="292" width="276" height="150" rx="16" fill="#FFFFFF" stroke="#3D3A33" stroke-width="2"/>
+    <text x="666" y="342" font-size="36" font-weight="700">我叫…</text>
+    <text x="666" y="378" font-size="20" fill="#4A7A52">wǒ jiào · 워 자오</text>
+    <text x="666" y="416" font-size="20" font-weight="700">내 이름은 …야</text>
+  </g>
+  <text x="40" y="476" font-size="16" fill="#3D3A33">한글 소리는 비슷한 소리입니다. 자료: Wiktionary, Omniglot 중국어 표현(2026년 12월 확인).</text>
+</svg>
