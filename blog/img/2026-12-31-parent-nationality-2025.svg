@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="Pretendard, 'Noto Sans CJK KR', sans-serif">
+  <rect x="2" y="2" width="956" height="396" rx="20" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#3D3A33">이주배경 아동·청소년의 부모 국적 상위 3개</text>
+  <text x="40" y="96" font-size="18" fill="#4A7A52">24세 이하 78만 7천 명, 2025년 11월 1일 기준</text>
+  <g font-size="22" fill="#3D3A33">
+    <text x="40" y="158" font-weight="700">베트남</text>
+    <rect x="200" y="132" width="616" height="38" rx="8" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+    <text x="830" y="160" font-weight="700">28%</text>
+    <text x="40" y="228" font-weight="700">중국</text>
+    <rect x="200" y="202" width="345" height="38" rx="8" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="559" y="230" font-weight="700">15.7%</text>
+    <text x="40" y="298" font-weight="700">한국계 중국</text>
+    <rect x="200" y="272" width="251" height="38" rx="8" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="465" y="300" font-weight="700">11.4%</text>
+  </g>
+  <text x="40" y="350" font-size="18" fill="#3D3A33">베트남이 가장 큰 비율입니다.</text>
+  <text x="40" y="378" font-size="16" fill="#3D3A33">자료: 국가데이터처(2026), 2025년 이주배경인구 통계 결과.</text>
+</svg>

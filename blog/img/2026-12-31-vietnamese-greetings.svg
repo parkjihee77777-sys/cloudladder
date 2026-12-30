@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="Pretendard, 'Noto Sans CJK KR', 'Noto Sans', sans-serif">
+  <rect x="2" y="2" width="956" height="496" rx="20" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#3D3A33">교실에서 먼저 쓰는 베트남어 인사말 6개</text>
+  <text x="40" y="96" font-size="18" fill="#4A7A52">인사 뒤에 상대를 부르는 말을 붙입니다</text>
+  <g fill="#3D3A33">
+    <rect x="40" y="122" width="276" height="150" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="62" y="172" font-size="34" font-weight="700">Chào bạn!</text>
+    <text x="62" y="208" font-size="20" fill="#4A7A52">짜오 반</text>
+    <text x="62" y="246" font-size="20" font-weight="700">안녕(친구에게)</text>
+    <rect x="342" y="122" width="276" height="150" rx="16" fill="#FFFFFF" stroke="#3D3A33" stroke-width="2"/>
+    <text x="364" y="172" font-size="34" font-weight="700">Cảm ơn</text>
+    <text x="364" y="208" font-size="20" fill="#4A7A52">깜 언</text>
+    <text x="364" y="246" font-size="20" font-weight="700">고마워</text>
+    <rect x="644" y="122" width="276" height="150" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="666" y="172" font-size="34" font-weight="700">Tạm biệt</text>
+    <text x="666" y="208" font-size="20" fill="#4A7A52">땀 비엣</text>
+    <text x="666" y="246" font-size="20" font-weight="700">잘 가</text>
+    <rect x="40" y="292" width="276" height="150" rx="16" fill="#FFFFFF" stroke="#3D3A33" stroke-width="2"/>
+    <text x="62" y="342" font-size="34" font-weight="700">Tôi xin lỗi</text>
+    <text x="62" y="378" font-size="20" fill="#4A7A52">또이 씬 로이</text>
+    <text x="62" y="416" font-size="20" font-weight="700">미안해</text>
+    <rect x="342" y="292" width="276" height="150" rx="16" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+    <text x="364" y="342" font-size="30" font-weight="700">Không sao đâu</text>
+    <text x="364" y="378" font-size="20">콩 사오 더우</text>
+    <text x="364" y="416" font-size="20" font-weight="700">천만에</text>
+    <rect x="644" y="292" width="276" height="150" rx="16" fill="#FFFFFF" stroke="#3D3A33" stroke-width="2"/>
+    <text x="666" y="342" font-size="34" font-weight="700">Tôi tên là…</text>
+    <text x="666" y="378" font-size="20" fill="#4A7A52">또이 뗀 라</text>
+    <text x="666" y="416" font-size="20" font-weight="700">내 이름은 …야</text>
+  </g>
+  <text x="40" y="476" font-size="16" fill="#3D3A33">한글 소리는 비슷한 소리입니다. 자료: Hoang(2023), vietnam.travel(2026년 12월 확인).</text>
+</svg>
