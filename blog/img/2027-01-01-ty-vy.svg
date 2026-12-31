@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="Pretendard, 'Noto Sans CJK KR', 'Noto Sans', sans-serif">
+  <rect x="2" y="2" width="956" height="416" rx="20" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#3D3A33">러시아어도 상대에 따라 인사가 다릅니다</text>
+  <text x="40" y="96" font-size="18" fill="#4A7A52">한국어의 반말·높임말과 비교하며 가르칩니다</text>
+  <rect x="40" y="124" width="420" height="230" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+  <text x="66" y="168" font-size="22" font-weight="700" fill="#3D3A33">친구 한 명 · 가족 · 어린아이</text>
+  <text x="66" y="226" font-size="40" font-weight="700" fill="#3D3A33">Привет!</text>
+  <text x="66" y="262" font-size="20" fill="#4A7A52">프리비엣 · 안녕</text>
+  <text x="66" y="312" font-size="20" fill="#3D3A33">'너'는 ты(띄)</text>
+  <rect x="500" y="124" width="420" height="230" rx="16" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+  <text x="526" y="168" font-size="22" font-weight="700" fill="#3D3A33">선생님 · 어른 · 여러 명</text>
+  <text x="526" y="226" font-size="36" font-weight="700" fill="#3D3A33">Здравствуйте!</text>
+  <text x="526" y="262" font-size="20" fill="#3D3A33">즈드라스트부이쩨 · 안녕하세요</text>
+  <text x="526" y="312" font-size="20" fill="#3D3A33">'당신·여러분'은 вы(븨)</text>
+  <text x="40" y="392" font-size="16" fill="#3D3A33">선생님께는 Привет을 쓰지 않습니다. 자료: Между нами 러시아어 교재 1과 1.4(2026년 12월 확인).</text>
+</svg>
