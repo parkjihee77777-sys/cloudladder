@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="Pretendard, 'Noto Sans CJK KR', 'Noto Sans', sans-serif">
+  <rect x="2" y="2" width="956" height="436" rx="20" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#3D3A33">중도입국 학생의 입국 초기 지원 순서</text>
+  <text x="40" y="96" font-size="18" fill="#4A7A52">입학 → 진단 → 한국어 집중 → 원래 반에서 지켜보기</text>
+  <g font-size="19" fill="#3D3A33">
+    <rect x="40" y="130" width="200" height="230" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="64" y="176" font-size="34" font-weight="700" fill="#4A7A52">1</text>
+    <text x="64" y="218" font-size="23" font-weight="700">입학</text>
+    <text x="64" y="256">국내 학적이 없어도</text>
+    <text x="64" y="284">거주 사실 서류로</text>
+    <text x="64" y="312">학교에 신청</text>
+    <rect x="268" y="130" width="200" height="230" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="292" y="176" font-size="34" font-weight="700" fill="#4A7A52">2</text>
+    <text x="292" y="218" font-size="23" font-weight="700">한국어 진단</text>
+    <text x="292" y="256">듣기·말하기·</text>
+    <text x="292" y="284">읽기·쓰기 수준을</text>
+    <text x="292" y="312">먼저 확인</text>
+    <rect x="496" y="130" width="200" height="230" rx="16" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+    <text x="520" y="176" font-size="34" font-weight="700" fill="#3D3A33">3</text>
+    <text x="520" y="218" font-size="23" font-weight="700">한국어학급</text>
+    <text x="520" y="256">6개월~4학기</text>
+    <text x="520" y="284">없으면 찾아가는</text>
+    <text x="520" y="312">한국어교육</text>
+    <rect x="724" y="130" width="196" height="230" rx="16" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+    <text x="748" y="176" font-size="34" font-weight="700" fill="#4A7A52">4</text>
+    <text x="748" y="218" font-size="23" font-weight="700">원래 반 복귀</text>
+    <text x="748" y="256">복귀 뒤에도</text>
+    <text x="748" y="284">6개월 이상</text>
+    <text x="748" y="312">적응을 살핌</text>
+  </g>
+  <text x="40" y="404" font-size="15" fill="#3D3A33">자료: 17개 시·도교육청(2023) 한국어학급 운영 가이드라인, 교육부(2026) 한국어능력 진단도구 보도자료</text>
+</svg>

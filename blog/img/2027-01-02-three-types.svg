@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="Pretendard, 'Noto Sans CJK KR', 'Noto Sans', sans-serif">
+  <rect x="2" y="2" width="956" height="476" rx="20" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#3D3A33">이주배경학생은 세 유형으로 나눕니다</text>
+  <text x="40" y="96" font-size="18" fill="#4A7A52">어디에서 태어나고 자랐는지, 부모가 누구인지로 나눕니다</text>
+  <rect x="300" y="122" width="360" height="56" rx="14" fill="#4A7A52" stroke="#3D3A33" stroke-width="2"/>
+  <text x="480" y="158" font-size="24" font-weight="700" fill="#FBF7EE" text-anchor="middle">이주배경(다문화) 학생</text>
+  <path d="M480 178 V204 M250 204 H770 M250 204 V230 M770 204 V230" stroke="#3D3A33" stroke-width="2" fill="none"/>
+  <rect x="60" y="230" width="380" height="56" rx="14" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+  <text x="250" y="266" font-size="22" font-weight="700" fill="#3D3A33" text-anchor="middle">국제결혼가정 자녀</text>
+  <rect x="590" y="230" width="340" height="56" rx="14" fill="#DCE8C8" stroke="#3D3A33" stroke-width="2"/>
+  <text x="760" y="266" font-size="22" font-weight="700" fill="#3D3A33" text-anchor="middle">외국인가정 자녀</text>
+  <path d="M250 286 V306 M145 306 H355 M145 306 V326 M355 306 V326 M760 286 V326" stroke="#3D3A33" stroke-width="2" fill="none"/>
+  <rect x="40" y="326" width="210" height="110" rx="14" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
+  <text x="145" y="364" font-size="24" font-weight="700" fill="#3D3A33" text-anchor="middle">국내 출생</text>
+  <text x="145" y="398" font-size="17" fill="#3D3A33" text-anchor="middle">한국에서 태어나</text>
+  <text x="145" y="422" font-size="17" fill="#3D3A33" text-anchor="middle">한국에서 자람</text>
+  <rect x="260" y="326" width="210" height="110" rx="14" fill="#F2C94C" stroke="#3D3A33" stroke-width="2"/>
+  <text x="365" y="364" font-size="24" font-weight="700" fill="#3D3A33" text-anchor="middle">중도입국</text>
+  <text x="365" y="398" font-size="17" fill="#3D3A33" text-anchor="middle">외국에서 태어나 자라다</text>
+  <text x="365" y="422" font-size="17" fill="#3D3A33" text-anchor="middle">부모와 함께 한국에 옴</text>
+  <rect x="610" y="326" width="300" height="110" rx="14" fill="#FBF7EE" stroke="#3D3A33" stroke-width="2"/>
+  <text x="760" y="364" font-size="24" font-weight="700" fill="#3D3A33" text-anchor="middle">외국인 부모</text>
+  <text x="760" y="398" font-size="17" fill="#3D3A33" text-anchor="middle">부모 모두 외국인인</text>
+  <text x="760" y="422" font-size="17" fill="#3D3A33" text-anchor="middle">가정의 자녀</text>
+  <text x="40" y="464" font-size="15" fill="#3D3A33">자료: 교육부(2026), 교육통계 다문화(유형별) 학생수 정의</text>
+</svg>
