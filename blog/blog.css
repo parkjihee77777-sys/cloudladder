@@ -72,3 +72,4 @@ li.post-card img { width: 200px; height: auto; flex: none; border: 1.5px solid v
   li.post-card a { flex-direction: column; align-items: stretch; }
   li.post-card img { width: 100%; }
 }
+@media (max-width: 600px) { header.site nav { white-space: nowrap; } header.site nav a { margin-left: 9px; font-size: 15px; } }

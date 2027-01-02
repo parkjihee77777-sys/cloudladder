@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>솔방울 탐정단 | 구름사다리 단어 게임</title>
+<meta name="description" content="사라진 케이크! 까마귀보다 먼저 범인을 찾아요. 놀면서 교과 단어 9개를 익히는 사건 해결 게임.">
+<link rel="canonical" href="https://cloudladder.co.kr/games/detective/"><meta property="og:type" content="website"><meta property="og:title" content="솔방울 탐정단 | 구름사다리 단어 게임"><meta property="og:description" content="사라진 케이크! 까마귀보다 먼저 범인을 찾아요."><meta property="og:image" content="https://cloudladder.co.kr/games/img/detective.jpg"><meta property="og:url" content="https://cloudladder.co.kr/games/detective/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml"><script>window.ONLY='ko'</script><style>#s2,#lg{display:none!important}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='13' cy='13' r='9' fill='%23cfefff' stroke='%23ffcf3a' stroke-width='4'/%3E%3Cpath d='M20 20l8 8' stroke='%238f4a27' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+:root{--ink:#3b1b2b;--red:#e8384f;--yel:#ffcf3a;--cr:#fff4df;--teal:#10a39a}
+html,body{height:100%;margin:0;overflow:hidden;background:#3b1b2b;color-scheme:light;touch-action:none;user-select:none;-webkit-user-select:none}
+body{font:19px/1.35 Jua,"Malgun Gothic",sans-serif;color:var(--ink)}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none;padding:0}button:focus-visible{outline:4px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{position:fixed;inset:0;max-width:560px;margin:auto;pointer-events:none}.wrap>*{pointer-events:auto}
+/* 위: 까마귀와 겨루는 길 */
+#bar{position:absolute;top:12px;left:12px;right:12px;height:58px;display:flex;gap:8px;align-items:center}
+#road{flex:1;height:14px;border-radius:9px;background:#3b1b2bcc;position:relative;margin:0 20px;border:3px solid #fff}
+#road i{position:absolute;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;border:3px solid #fff;background:var(--yel) center/108%;transition:left .5s cubic-bezier(.3,1.6,.5,1)}
+#road #rk{background-color:#8a7fc0}#road b{position:absolute;right:-9px;top:-20px;width:5px;height:42px;background:#fff;border-radius:3px}#road b:after{content:"";position:absolute;left:4px;top:0;border:solid transparent;border-width:9px 0 9px 17px;border-left-color:var(--red)}
+.pill{display:flex;align-items:center;gap:5px;background:var(--ink);color:#fff;border-radius:22px;height:44px;padding:0 14px 0 8px;font-size:21px}.pill img{width:30px;height:30px}
+.ic{width:44px;height:44px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}.ic svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+/* 단서 */
+#clues{position:absolute;top:78px;left:12px;display:flex;gap:9px}
+.clue{width:56px;height:56px;border-radius:16px;background:var(--cr);border:4px solid #fff;box-shadow:0 4px 0 #3b1b2b66;position:relative;animation:pop .45s cubic-bezier(.3,1.8,.5,1)}
+.clue img{pointer-events:none;width:100%;height:100%;display:block;object-fit:contain}.clue.p0{border-color:#ff8a1f}.clue.p1{border-color:#10a39a}.clue.p2{border-color:#a24bd8}
+.clue em{position:absolute;right:-10px;bottom:-8px;background:inherit;font-style:normal;border-radius:12px;min-width:26px;height:26px;font-size:16px;color:#fff;display:grid;place-items:center;border:2px solid #fff;padding:0 4px}.p0 em{background:#ff8a1f}.p1 em{background:#10a39a}.p2 em{background:#a24bd8}
+.clue.big{transform:scale(2.6);transform-origin:0 0;z-index:5}
+/* 아래: 도토 말풍선 */
+#say{position:absolute;left:12px;right:12px;bottom:14px;min-height:112px;background:#fff;border-radius:28px;border:5px solid var(--ink);padding:14px 18px 14px 112px;font-size:23px;line-height:1.28;display:flex;align-items:center;word-break:keep-all;text-align:left;width:calc(100% - 24px)}
+#say img{position:absolute;left:-6px;bottom:-4px;width:118px;height:118px;object-fit:contain;transform-origin:50% 100%}#say.talk img{animation:talk .24s infinite alternate}
+#say svg{position:absolute;right:9px;top:8px;width:20px;height:20px;stroke:var(--ink);stroke-width:2.6;fill:none;opacity:.55;stroke-linecap:round}
+#say span{padding-right:14px}
+@keyframes talk{to{transform:scale(1.05,.95)}}@keyframes pop{0%{transform:scale(0)}}@keyframes puls{50%{transform:scale(1.05)}}
+#fx{position:absolute;inset:0;pointer-events:none!important;overflow:hidden}
+.fl{position:absolute;font:40px/1 "Black Han Sans",Jua;color:var(--yel);-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;animation:up 1s forwards;transform:translate(-50%,-50%);white-space:nowrap}@keyframes up{0%{opacity:0;scale:.3}20%{opacity:1;scale:1.25}35%{scale:1}100%{opacity:0;translate:0 -80px}}
+.pn{position:absolute;width:38px;height:38px;transition:all .7s cubic-bezier(.5,-.3,.6,1)}
+#hand{position:absolute;width:74px;height:74px;margin:-8px 0 0 -20px;pointer-events:none!important;filter:drop-shadow(0 4px 0 #0004)}
+#iris{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 44%,transparent var(--r),#3b1b2b calc(var(--r) + 1px));--r:150vmax}
+#talk{position:absolute;bottom:138px;left:12px;right:12px;display:flex;gap:10px;justify-content:center}#talk button{width:62px;height:62px;border-radius:50%;background:#fff;border:4px solid var(--teal);overflow:hidden}#talk canvas{width:100%;height:100%;object-fit:contain;display:block}
+.pop{position:absolute;top:84px;right:14px;display:flex;align-items:center;gap:4px;background:#fff;border:4px solid var(--teal);border-radius:24px;padding:6px 12px;animation:pop .4s}.pop img,.pop canvas{width:58px;height:58px;object-fit:contain}
+#votes{position:absolute;top:84px;right:14px;display:flex;gap:6px}#votes span{width:42px;height:42px;border-radius:50%;background:#fff8 center/105%;border:3px solid #fff}#votes .ok{background-color:var(--yel)}
+/* 첫 화면과 창 */
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:16px 18px 22px;gap:12px;text-align:center}
+h1{margin:0;font:400 clamp(50px,14.5vw,82px)/.98 "Black Han Sans",Jua,sans-serif;color:var(--yel);-webkit-text-stroke:14px var(--ink);paint-order:stroke fill;word-break:keep-all;position:absolute;top:70px;left:0;right:0}
+h1 small{display:block;font:400 25px/1.3 Jua;color:#fff;-webkit-text-stroke:7px var(--ink);margin-top:10px}
+.btn{min-height:64px;border-radius:24px;background:var(--cr);border:4px solid var(--ink);box-shadow:0 7px 0 var(--ink);font-size:25px;padding:8px 20px;width:100%}.btn:active{translate:0 5px;box-shadow:0 2px 0 var(--ink)}.btn.go{background:var(--red);color:#fff;font-size:33px;min-height:80px}.btn.t{background:var(--teal);color:#fff}.row{display:flex;gap:10px;width:100%}.row .btn{padding:8px 4px;white-space:nowrap;font-size:clamp(19px,5.6vw,25px)}.puls{animation:puls 1.1s infinite}
+.card{background:var(--cr);border:5px solid var(--ink);border-radius:30px;padding:18px;width:100%;display:flex;flex-direction:column;gap:12px;align-items:center;max-height:100%;overflow-y:auto;touch-action:pan-y}.card h2{margin:0;font:400 31px/1.1 "Black Han Sans",Jua}
+.mid{justify-content:center;background:#3b1b2bb0;box-shadow:0 0 0 100vmax #3b1b2bb0;clip-path:inset(0 -100vmax)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;width:100%}.it{aspect-ratio:1;border-radius:18px;background:#fff;border:4px solid #e7d3b4;position:relative;display:grid;place-items:center;overflow:hidden}.it img{width:92%;height:92%;object-fit:contain}.it.on{border-color:var(--red)}.it.gold{background:radial-gradient(#fff6c9,#ffcf3a);border-color:#e0a000}.it.no img{filter:brightness(0);opacity:.2}.it.new{animation:stamp .6s cubic-bezier(.3,1.5,.5,1) both .5s}@keyframes stamp{0%{transform:scale(3.4) rotate(-25deg);opacity:0}}
+.it u{position:absolute;bottom:2px;left:2px;right:2px;text-decoration:none;font-size:16px;background:var(--ink);color:#fff;border-radius:12px;display:flex;justify-content:center;align-items:center;gap:2px}.it u img{width:18px;height:18px}
+.rk{width:100%;display:grid;gap:6px}.rk div{display:flex;align-items:center;gap:8px;background:#fff;border-radius:18px;padding:3px 14px 3px 6px;text-align:left}.rk div.me{background:var(--yel)}.rk b{font:400 24px "Black Han Sans";width:26px;text-align:center}.rk img{width:42px;height:42px}.rk span{flex:1}.rk em{font-style:normal;font-size:22px}
+.tab{display:flex;gap:8px;width:100%}.tab button{flex:1;min-height:46px;border-radius:18px;background:#f0dcba}.tab .on{background:var(--ink);color:#fff}
+.stat{display:flex;gap:10px;width:100%}.stat div{flex:1 1 0;white-space:nowrap;background:#fff;border-radius:20px;padding:9px 4px;font-size:17px}.stat b{display:block;font:400 clamp(21px,6.2vw,30px)/1.1 "Black Han Sans"}
+input.num{font:400 36px "Black Han Sans";width:150px;flex:none;height:68px;text-align:center;letter-spacing:2px;border:4px solid var(--ink);border-radius:20px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
+.x{position:absolute;top:12px;right:12px;z-index:3}.tl{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center}.lang{width:auto;padding:0 16px;color:#fff;border-radius:22px}
+#load{position:fixed;inset:0;display:grid;place-items:center;color:#fff;font-size:26px}
+@media(max-height:640px){#say{min-height:88px;font-size:19px;padding-left:92px}#say img{width:92px;height:92px}h1{top:58px;font-size:46px}.clue{width:48px;height:48px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas><div id="iris"></div>
+<div class="wrap" id="w"></div>
+<div id="load">솔방울 탐정단</div>
+<script src="lines.js"></script><script src="voice_ko.js"></script>
+<script type="module" src="game.js"></script>
+</body>
+</html>

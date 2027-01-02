@@ -1,0 +1,17 @@
+// 친구 방. 홈페이지에서는 방 서버(WebSocket), 비공개 Artifact 에서는 claude 의 room 기능을 쓴다. 겉모양은 같다.
+const net={on:false,code:'',me:0,host:0,players:[],racing:false,h:()=>{},send(){},leave(){}};
+let clRoom=null;if(window.claude&&claude.use)claude.use('room').then(r=>clRoom=r).catch(()=>{});
+const inFrame=!!(window.claude&&claude.use);
+async function joinRoom(mode,code){net.leave();code=code||String(1000+R()*9000|0);return inFrame?viaClaude(mode,code):viaWS(mode,code)}
+function viaWS(mode,code){return new Promise(ok=>{let ws,done=0;const fin=v=>{if(!done){done=1;ok(v)}};try{ws=new WebSocket((location.protocol=='https:'?'wss://':'ws://')+location.host+`/ws?c=${code}&m=${mode}&k=${store.get('kind',0)}`)}catch{return fin('cant')}
+ setTimeout(()=>fin('cant'),7000);ws.onerror=()=>fin('cant');ws.onclose=()=>{fin('cant');if(net.ws==ws){net.on=false;net.ws=null;net.h({t:'lost'})}};
+ ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.t=='no'){if(m.why=='taken')joinRoom('new').then(fin);else fin(m.why);return}if(m.t=='room'){Object.assign(net,{me:m.me,host:m.host,players:m.players,racing:m.racing});if(!net.on){net.on=true;net.ws=ws;net.code=code;net.send=o=>{if(ws.readyState==1)ws.send(JSON.stringify(o))};net.leave=()=>{net.on=false;net.ws=null;net.send=()=>{};net.leave=()=>{};ws.close()};fin('')}}net.h(m)}})}
+async function viaClaude(mode,code){for(let i=0;i<30&&!clRoom;i++)await new Promise(r=>setTimeout(r,200));if(!clRoom)return'cant';let rm;try{rm=await clRoom.join('pdcn3-'+code)}catch{return'cant'}
+ const t0=Date.now();let id=-1,evs=[],en=0,seen={},hostPeer='',racing=0;await new Promise(r=>setTimeout(r,1500));const oth=()=>rm.peers().filter(p=>!p.sameTab&&p.kind=='viewer'&&p.presence&&Number.isInteger(p.presence.id)&&p.presence.id>=0&&p.presence.id<4);
+ if(mode=='new'&&oth().length){rm.leave();return joinRoom('new')}if(mode!='new'&&!oth().length){await new Promise(r=>setTimeout(r,1500));if(!oth().length){rm.leave();return'none'}}if(oth().length>=4){rm.leave();return'full'}
+ const used=oth().map(p=>p.presence.id),w=store.get('kind',0);id=used.includes(w)?[0,1,2,3].find(i=>!used.includes(i)):w;for(const p of oth())seen[p.peer]=p.presence.en||0;rm.presence({id,j:t0,ev:[],en:0,rc:0});
+ const roster=()=>{const a=[...oth().map(p=>({i:p.presence.id,j:+p.presence.j||0,rc:p.presence.rc})),{i:id,j:t0,rc:racing}].sort((x,y)=>x.j-y.j||x.i-y.i);Object.assign(net,{me:id,host:a[0].i,players:[...new Set(a.map(x=>x.i))],racing:!!a[0].rc});net.h({t:'room'})};
+ const off=rm.onPeers(c=>{for(const p of c.updated){if(p.sameTab)continue;const q=p.presence;if(Array.isArray(q.s)&&q.s.every(Number.isFinite))net.h({t:'s',i:q.id,s:q.s,b:Array.isArray(q.b)?q.b:undefined});if(Array.isArray(q.ev))for(const e of q.ev)if(e&&e.n>(seen[p.peer]||0)){seen[p.peer]=e.n;net.h({...e,i:q.id})}}for(const p of c.left)if(p.presence&&Number.isInteger(p.presence.id))net.h({t:'bye',i:p.presence.id});if(c.joined.length||c.left.length||c.updated.some(p=>p.presence.rc!==undefined&&!Array.isArray(p.presence.s)))roster()},()=>{net.on=false;net.h({t:'lost'})});
+ const push=o=>{evs=[...evs.slice(-9),{...o,n:++en}];rm.presence({ev:evs,en})};
+ net.on=true;net.code=code;net.send=o=>{if(o.t=='s')rm.presence(o.b?{s:o.s,b:o.b}:{s:o.s});else if(o.t=='go'){racing=1;const g={t:'go',seed:R()*1e9|0,lv:o.lv,players:net.players,host:id};push(g);rm.presence({rc:1});net.h({...g,i:id})}else if(o.t=='over'){racing=0;rm.presence({rc:0});roster()}else push(o)};
+ net.leave=()=>{net.on=false;net.send=()=>{};net.leave=()=>{};off();rm.leave()};roster();return''}

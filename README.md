@@ -14,6 +14,7 @@
 
 - [소개 페이지](https://cloudladder.co.kr/)
 - [게임 해 보기](https://play.cloudladder.co.kr/)
+- [KSL 교과 단어 게임](https://cloudladder.co.kr/games/)
 - [교육 자료](https://cloudladder.co.kr/blog/)
 - [선생님 자료실](https://cloudladder.co.kr/board/)
 - [네이버 블로그](https://blog.naver.com/factoryfit)

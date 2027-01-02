@@ -19,6 +19,7 @@
 ## 링크
 - [소개 페이지](https://cloudladder.co.kr/)
 - [게임 해 보기](https://play.cloudladder.co.kr/)
+- [KSL 교과 단어 게임 모음](https://cloudladder.co.kr/games/): 교과 단어 134개를 익히는 무료 웹 게임 5개. 풍덩 대포(포탄 쏘기 게임), 딱 맞게!(요리 장사 게임), 문어네 가게(장난감 정리 게임), 솔방울 탐정단(사건 해결 게임), 번개 레이싱(배달 레이싱 게임)
 - [선생님 자료실](https://cloudladder.co.kr/board/): 한국어학급 활동지 1~16일차와 친구별 15권 무료 내려받기(CC BY 4.0)
 - [도입 문의·한국어학급 무상 신청](https://cloudladder.co.kr/#contact)
 - [공식 네이버 블로그](https://blog.naver.com/factoryfit)

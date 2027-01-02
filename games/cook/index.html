@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>딱 맞게! | 구름사다리 단어 게임</title>
+<meta name="description" content="주방장에게 요리를 배워 동물 손님에게 팔아요. 놀면서 교과 단어 10개를 익히는 요리 장사 게임.">
+<link rel="canonical" href="https://cloudladder.co.kr/games/cook/"><meta property="og:type" content="website"><meta property="og:title" content="딱 맞게! | 구름사다리 단어 게임"><meta property="og:description" content="주방장에게 요리를 배워 동물 손님에게 팔아요."><meta property="og:image" content="https://cloudladder.co.kr/games/img/cook.jpg"><meta property="og:url" content="https://cloudladder.co.kr/games/cook/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml"><script>window.ONLY='ko'</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}html,body{margin:0;height:100%;overflow:hidden;background:#f3dfc0;touch-action:none;overscroll-behavior:none}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}[hidden]{display:none!important}
+button{border:5px solid #43202e;cursor:pointer;touch-action:manipulation;padding:0;display:grid;place-items:center}button svg{fill:#43202e}button:focus-visible{outline:5px solid #3f8cff}
+#go{position:fixed;left:50%;bottom:max(7vh,env(safe-area-inset-bottom));margin-left:-75px;width:150px;height:100px;border-radius:34px;background:#ffcf2e;box-shadow:0 8px 0 #43202e}#go:active{transform:translateY(6px);box-shadow:0 2px 0 #43202e}#go svg{width:66px;height:66px}
+#bat{position:fixed;left:calc(50% + 88px);bottom:max(7vh,env(safe-area-inset-bottom));width:82px;height:82px;border-radius:26px;background:#9ccdf0;box-shadow:0 7px 0 #43202e;font:900 17px 'Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;color:#43202e;align-content:center}#bat:active{transform:translateY(5px);box-shadow:0 2px 0 #43202e}#bat svg{width:34px;height:34px}
+#mute{position:fixed;right:10px;top:max(10px,env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;background:#fff;border-width:4px}#mute svg{width:22px}#mute.off .w{display:none}
+@media(max-height:480px){#bat{transform:scale(.5);transform-origin:0 100%;left:calc(50% + 50px);bottom:3vh}#go{transform:scale(.5);transform-origin:50% 100%;bottom:3vh}#go:active{transform:scale(.47)}}
+</style></head><body><canvas id="c" aria-label="딱 맞게!"></canvas>
+<button id="mute" aria-label="소리"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="w" d="M16 7q5 5 0 10" fill="none" stroke="#43202e" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+<button id="go" aria-label="시작"><svg viewBox="0 0 24 24"><path d="M6 3.500v17q0 1.500 1.400.8l14-8.400q1-.9 0-1.800l-14-8.400Q6 2 6 3.500z"/></svg></button>
+<button id="bat" hidden><svg viewBox="0 0 24 24"><path d="M6 2h12v2h4v3q0 5-5 5.500-1 2.500-4 3.200V18h4v4H7v-4h4v-2.300q-3-.7-4-3.200Q2 12 2 7V4h4zm0 4H4v1q0 2.500 2 3.200zm12 0v4.200q2-.7 2-3.200V6z"/></svg><span id="bt"></span></button>
+<script src="lines.js?v=14"></script><script src="voice_ko.js?v=14"></script><script src="draw.js?v=14"></script><script src="art.js?v=14"></script><script src="sound.js?v=14"></script><script src="main.js?v=14"></script></body></html>

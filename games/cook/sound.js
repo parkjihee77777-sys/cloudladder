@@ -1,0 +1,22 @@
+// 효과음과 음악은 그 자리에서 만든다
+let ac,mas,mus,muted=false;
+function audioOn(){if(ac){ac.state!='running'&&ac.resume();return}const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();const l=ac.createDynamicsCompressor();l.threshold.value=-9;l.ratio.value=10;mas=ac.createGain();mas.gain.value=muted?0:.9;mas.connect(l);l.connect(ac.destination);mus=ac.createGain();mus.gain.value=.13;mus.connect(mas)}
+function setMute(m){muted=m;if(mas)mas.gain.value=m?0:.9}
+function tone(f,d,ty='sine',v=.3,to,w=0,out){if(!ac)return;const t=ac.currentTime+w,o=ac.createOscillator(),a=ac.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(a);a.connect(out||mas);o.start(t);o.stop(t+d)}
+function noise(d,f0,f1,v=.4,w=0,out,q=1){if(!ac)return;const t=ac.currentTime+w,n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=Math.random()*2-1;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),a=ac.createGain();s.buffer=b;f.type='bandpass';f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+d);a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(a);a.connect(out||mas);s.start(t)}
+// 차오를수록 소리가 높아진다(진짜 컵처럼)
+const sfx={
+ pour:u=>{tone(240+u*620,.11,'sine',.16,260+u*680);noise(.1,700+u*1500,800+u*1700,.22)},scoop:()=>{noise(.16,900,400,.5);tone(520,.12,'sine',.25,260)},grain:()=>noise(.06,5200,3800,.3),chunk:()=>{tone(190,.12,'triangle',.7,90);noise(.05,1500,600,.6)},tick:u=>tone(900+u*500,.03,'square',.06),
+ cut:()=>{noise(.12,3800,700,.9);tone(150,.16,'sine',.8,60)},up:()=>tone(420,.1,'triangle',.3,640),roll:()=>{for(let i=0;i<9;i++)noise(.05,1500,1100,.12+i*.03,i*.06)},
+ perfect:()=>{tone(120,.3,'sine',.9,45);[1047,1319,1568,2093].forEach((f,i)=>tone(f,.5,'sine',.22,0,.05+i*.07))},good:()=>[784,1047].forEach((f,i)=>tone(f,.25,'triangle',.3,0,i*.1)),no:()=>{tone(300,.16,'sine',.35,230);tone(230,.24,'sine',.35,170,.15)},
+ gulp:()=>{for(let i=0;i<4;i++)tone(190+i*25,.13,'sine',.6,110,i*.2)},spill:()=>{noise(.35,1200,300,.7);tone(260,.2,'sine',.4,90)},sneeze:()=>{tone(330,.25,'sawtooth',.16,110);noise(.45,2600,400,1.3);tone(90,.3,'sine',.9,40)},crunch:()=>{for(let i=0;i<5;i++)noise(.07,1700,500,.8,i*.15)},munch:()=>{for(let i=0;i<4;i++)noise(.07,700,350,.5,i*.16)},
+ hop:()=>tone(300,.16,'sine',.3,620),bell:()=>{tone(1568,.5,'sine',.2);tone(2093,.6,'sine',.14,0,.12)},end:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.3,'triangle',.28,0,i*.13))};
+const snd=(k,...a)=>{if(ac&&!muted)sfx[k](...a)};
+// 손님 목소리
+const VB={};let vs=null,vtk=0;
+async function voice(k){const v=window.VOICE&&VOICE[LG?'en':'ko'][k];if(!ac||!v)return 0;const my=++vtk;if(!VB[k]){const b=atob(v),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);VB[k]=await ac.decodeAudioData(u.buffer)}if(my!=vtk)return 0;hush();vs=ac.createBufferSource();vs.buffer=VB[k];const a=ac.createGain();a.gain.value=1.5;vs.connect(a);a.connect(mas);vs.start();return VB[k].duration}
+function hush(){try{vs&&vs.stop()}catch(e){}vs=null}
+Object.assign(sfx,{oven:()=>{for(let i=0;i<7;i++)tone(300+i*60,.18,'sine',.2,360+i*70,i*.18)},fry:()=>{for(let i=0;i<10;i++)noise(.1,4200,2600,.35,i*.12)},boil:()=>{for(let i=0;i<9;i++)tone(200+Math.random()*260,.1,'sine',.35,520,i*.13)},mix:()=>{for(let i=0;i<6;i++)noise(.14,900,2200,.4,i*.17)},thud:()=>{tone(90,.35,'sine',1,35);noise(.12,400,120,.9)},wob:()=>{for(let i=0;i<5;i++)tone(160+i%2*90,.16,'sine',.5,120+i%2*120,i*.13)},fire:()=>{noise(.8,400,1900,1);tone(120,.6,'sawtooth',.15,70)}});
+sfx.coin=on=>{tone(on?1760:1175,.12,'square',.07);tone(on?2349:988,.3,'sine',.25,0,.06)};
+Object.assign(sfx,{plop:n=>{tone(260+n*70,.14,'sine',.5,420+n*80);noise(.05,900,400,.3)},ding:()=>{tone(2093,1.1,'sine',.35);tone(4186,.7,'sine',.12);noise(.03,5000,4000,.4)},crash:()=>{for(let i=0;i<8;i++){noise(.09,1800,500,.7,i*.07);tone(500-i*45,.1,'triangle',.3,200,i*.07)}},
+ burp:()=>{for(let i=0;i<16;i++)tone(95+Math.sin(i*1.9)*22-i,.09,'sawtooth',.5,62,i*.055);noise(.9,300,140,1)},toot:()=>{tone(320,.25,'sawtooth',.25,620);tone(620,.7,'sawtooth',.25,480,.22)},boing:()=>{for(let i=0;i<4;i++)tone(180+i*20,.22,'sine',.5,560-i*60,i*.26)},whistle:()=>{tone(900,.5,'sine',.25,2300);tone(2300,1,'sine',.2,2200,.48);noise(1.3,5000,6000,.3,.3)}});

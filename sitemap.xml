@@ -2,6 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://cloudladder.co.kr/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://cloudladder.co.kr/blog/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://cloudladder.co.kr/games/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://cloudladder.co.kr/games/cannon/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://cloudladder.co.kr/games/cook/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://cloudladder.co.kr/games/tidy/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://cloudladder.co.kr/games/detective/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://cloudladder.co.kr/games/racing/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://cloudladder.co.kr/board/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://cloudladder.co.kr/blog/2027-01-02-immigrant-vs-korean-born-support.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://cloudladder.co.kr/blog/2027-01-01-classroom-russian-greetings.html</loc><lastmod>2027-01-01</lastmod></url>
